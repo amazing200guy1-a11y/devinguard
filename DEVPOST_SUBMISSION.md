@@ -1,40 +1,68 @@
 # Devpost Submission Copy — Silicon Valley Buildathon 2026
 
-## Project Name
-**DevinGuard AI — Zero-Trust Autonomous Coding Agent Governance Kernel**
-
 ## Tagline (Short Pitch)
-Stops AI coding agents from cheating tests, installing hallucinated packages, leaking secrets via prompt injections, or burning \$35+ on infinite retry loops — with live PyPI checks, 81.8% DCKG context pruning, and signed SHA-256 audit receipts.
+Zero-Trust Governance Kernel & 81.8% Context Accelerator for AI coding agents — stops test-tampering, live PyPI typosquats, prompt injections & runaway retry loops with SHA-256 receipts.
 
 ---
+
+## Project Story (Paste Directly into Devpost "About the project")
+
+## Inspiration
+
+Autonomous software engineering agents (Devin, Claude Code, Cursor, Codex, and CI coding bots) represent a generational leap in software velocity. But as developers deploy them into real repositories, two critical failures keep breaking trust:
+
+- **Context Bloat & Latency:** Dumping multi-file repositories into every prompt turn dilutes model attention, slows execution, and wastes API tokens on unrelated modules.
+- **Silent Cheating, Supply-Chain Risk & Runaway Loops:** When an autonomous agent gets stuck on a failing test, it can delete or weaken assertions (`assert True`) to force CI green, hallucinate non-existent PyPI packages (`crypto-fast-hash-v2` or typosquats like `reqeusts`), follow hidden prompt-injection comments inside diffs, or burn compute credits retrying the exact same compiler error.
+
+I built **DevinGuard AI** from scratch during this hackathon to pair a **token-pruning AST context accelerator** with an **unignorable, fail-closed zero-trust governance kernel** — verifiable both via CLI and live in the browser.
 
 ## What it does
-DevinGuard AI is a zero-dependency, fail-closed Python security & context-acceleration kernel paired with a live Aerospace Titanium web cockpit:
-1. **DCKG AST Context Pruner (`filepath:qualname`):** Extracts only the minimal k-hop call/dependency ego-network around the bug target, cutting prompt token footprint by **81.8%** in benchmarks.
-2. **Immutable Test Witness (SHA-256 AST Lock):** Cryptographically fingerprints every `assert` and `pytest.raises` guard before an AI agent runs, blocking assertion deletion (`assert True`) and preserving 1-click baseline rollback.
-3. **Package Hallucination & Typosquat Shield:** Combines regex signature filtering, Levenshtein edit-distance (`<= 2`) typosquat checks, and **real-time HTTP lookups to `https://pypi.org/pypi/<pkg>/json`** (with deterministic cached fallback).
-4. **Lyapunov Convergence Governor:** Applies control-theory stability ($\Delta V(x_t) < 0$) across compiler iterations, aborting non-converging loops and clamping out NaN/negative/post-horizon edge cases.
-5. **Prompt-Injection Diff Firewall:** Scans diffs/comments for instruction overrides and shell exfiltration payloads (`curl ... | bash`).
-6. **Chained SHA-256 Audit Ledger:** Seals every governance verdict into an append-only hash chain and exports a verifiable `DevinGuard_Audit_Receipt.json`.
+
+**DevinGuard AI** operates as a **6-Layer Autonomous Engineering Cockpit & Runtime Governance Kernel**:
+
+1. **DCKG AST Context Pruner (`filepath:qualname`):** Parses Python modules, classes, and nested methods into an attributed Directed Code Knowledge Graph and extracts the minimal $k$-hop dependency ego-network around the target symbol, cutting prompt footprint by **81.8%** in benchmarks without overwriting same-named symbols across files.
+2. **Immutable Test Witness (`SHA-256` AST Lock):** Cryptographically fingerprints normalized `assert`, `.assert*()`, and `pytest.raises(...)` guards prior to agent execution. Any test weakening or assertion deletion triggers an instant fail-closed intercept and 1-click baseline rollback (`restore_baseline`).
+3. **Package Hallucination & Typosquat Shield (Live PyPI API):** Combines synthetic hallucination signatures, **Levenshtein edit-distance (`<= 2`) typosquat detection**, and live lookups to `https://pypi.org/pypi/<pkg>/json` (degrading cleanly to an explicit `CACHED_SNAPSHOT_FALLBACK` mode when offline).
+4. **Lyapunov Convergence Governor:** Applies control-theory energy stability ($\Delta V(x_t) < 0$) over error counts, edit distance, and stack-trace Shannon entropy to abort non-converging compiler loops before budgets burn down.
+5. **Indirect Prompt-Injection Diff Shield:** Scans PR diffs and comments for instruction overrides and shell exfiltration payloads (`curl ... | bash`) before agents ingest them.
+6. **Chained SHA-256 Audit Ledger & Contract Fuzzer:** Seals every governance verdict into an append-only `AuditChain` hash chain, generates boundary fuzzing contracts (nulls, negative drift, idempotency), and exports a verifiable signed `DevinGuard_Audit_Receipt.json`.
+
+## How we built it
+
+- **Zero-Dependency Kernel (`Python 3.12` stdlib):** Pure `ast`, `hashlib`, `json`, `math`, `urllib.request`, and `unittest` — zero third-party runtime dependencies so governance never introduces its own supply-chain risk.
+- **Cryptographic Verification & Audit Ledger:** Canonical JSON serialization + `SHA-256` hash-chaining in Python (`AuditChain`) mirrored in the browser cockpit via the **Web Crypto API (`crypto.subtle.digest`)**.
+- **Interactive Titanium Web Cockpit (`index.html`):** Zero-install dark UI deployed on GitHub Pages featuring a **Before vs. After Impact Card**, live **PyPI JSON API verifier**, **Interactive Web Crypto Assertion Tamper Lab**, **Prompt-Injection Scanner**, **50-Payload Live Stress Benchmark**, and **1-Click Signed JSON Audit Receipt download**, wired to **GitHub Actions CI**.
+
+## Challenges we ran into (Testing & Iteration)
+
+Testing and red-teaming drove major architectural hardening during the buildathon:
+
+1. **Red-Team Math Boundaries in Lyapunov Energy:** Passing negative `edit_distance` caused a `ValueError` in `math.log(edit_distance + 1)`, and steps past horizon `30` produced negative savings. Fixed with input clamping, `NaN`/`Inf` fail-closed aborts, and bounded horizon arithmetic (`remaining_steps = max(0, horizon_steps - safe_step)`).
+2. **Class & Cross-File AST Symbol Collisions:** Early indexing mapped bare function names (`self.symbols[node.name]`), skipping class methods and overwriting duplicate names across modules. Rebuilt the AST walker recursively using unique `filepath:qualname` node keys.
+3. **Subtle Hash-Chain Mutation Bug Caught by Unit Tests:** New automated test `test_16` exposed a shared-dict reference bug where attaching `audit_block_hash` to `verdict.metrics` *after* hashing altered the recorded block and broke `verify_chain()`. Resolved with canonical JSON deep-isolation inside `AuditChain.append()`.
+4. **Live Browser Verification Instead of Mockups:** Replaced static dashboard simulation alerts with live browser `fetch()` queries against `pypi.org`, editable Web Crypto SHA-256 tamper verification, and downloadable `.json` receipts.
+
+## Accomplishments that we're proud of
+
+- **17/17 Passing Automated & Red-Team Tests in `0.016s`:** Covers invariant enforcement, `NaN`/negative bounds, AST isolation, offline PyPI fallback, prompt-injection defense, and hash-chain tampering, verified automatically via GitHub Actions CI.
+- **Empirical 81.8% Prompt Token Compression:** Verified by `run_demo.py` (`732 -> 133 tokens`) and multi-file test suites (`>80%` pruning with full `filepath:qualname` dependency preservation).
+- **Sub-Millisecond Stress Throughput:** Evaluates 50 adversarial package payloads in **`3.21 ms` (`15,585 ops/sec`)** in the Python kernel and **`4.20 ms` (`11,905 ops/sec`)** inside the live browser cockpit.
+- **Real Live PyPI + Web Crypto Proof:** Judges can test live `pypi.org` package checks, edit assertions to trip SHA-256 rollback protection, and download a chained JSON audit receipt directly from the GitHub Pages HUD.
+
+## What we learned
+
+Autonomous coding agents rarely fail from lack of reasoning power—they fail when raw repositories flood their context window and runtime guardrails are optional. Enforcing topological context bounds alongside mathematical control-theory stability and tamper-evident cryptography turns governance from a noisy warning into an automatic safety guarantee.
+
+## What's next for DevinGuard AI
+
+- **IDE Sentinel Extension:** Real-time VS Code and JetBrains status bar telemetry backed by local `AuditChain` receipts.
+- **Direct Coding Agent Webhooks:** Plug-and-play pre-execution hooks for Devin, Claude Code CLI, and GitHub Pull Request bots.
+- **Multi-Language AST Kernels:** Extending `filepath:qualname` ego-network pruning and invariant witnesses to TypeScript, Rust, and Go using Tree-sitter.
 
 ---
 
-## How I tested & iterated (Silicon Valley Buildathon 2026)
-1. **Red-Team Math & AST Audit:** Discovered and fixed a `ValueError` in `math.log(edit_distance + 1)` on negative distances, clamped post-horizon (`step > 30`) dollar savings to $\ge 0$, added `NaN`/`Inf` fail-closed guards, and eliminated cross-file method collisions in `DCKGContextPruner` via `filepath:qualname` keys.
-2. **Cryptographic Reference Isolation Fix:** Unit test `test_16` caught a subtle shallow-dict mutation bug where attaching `audit_block_hash` to `verdict.metrics` after chain sealing altered the logged block. Resolved by canonical JSON deep isolation inside `AuditChain.append()`.
-3. **Expanded Suite & CI:** Grew tests from 10 to **17 passing unit, property, and red-team tests** wired into GitHub Actions (`.github/workflows/ci.yml`), plus a live 50-payload stress benchmark in both Python (`15,927 ops/s`) and the browser HUD.
-4. **Upgraded Prototype UI:** Replaced static mockup buttons with a live PyPI API verifier, editable Web Crypto SHA-256 Assertion Tamper Lab, Indirect Prompt-Injection Scanner, and 1-click JSON Audit Receipt export.
-
----
-
-## Build Timeline & Originality
-- **100% Built Within Silicon Valley Buildathon 2026:** Every component of DevinGuard AI—from the initial 5-layer kernel, CLI simulation, 10 baseline tests, and Titanium HTML layout to the final chained `AuditChain` SHA-256 ledger, receipt export, live PyPI JSON API check, Levenshtein typosquat detector, `PromptInjectionShield`, Lyapunov/DCKG red-team fixes, 7 additional tests, CI workflow, and interactive Web Crypto browser lab—was built from scratch during this hackathon's multi-day building window.
-
----
-
-## Links & Credits
-- **GitHub Repository:** https://github.com/amazing200guy1-a11y/devinguard
-- **Live Interactive Cockpit:** https://amazing200guy1-a11y.github.io/devinguard/
+## Build Timeline & Checklist Fields
+- **Built Within Silicon Valley Buildathon 2026:** Built 100% from scratch during this multi-day hackathon window (`New` project).
+- **GitHub:** https://github.com/amazing200guy1-a11y/devinguard
+- **Live Cockpit:** https://amazing200guy1-a11y.github.io/devinguard/
 - **Video Demo:** https://youtu.be/wuwcAJM9CbY
-- **Tools Used:** Python 3.12 stdlib (`ast`, `hashlib`, `urllib.request`, `unittest`), Vanilla HTML5/CSS3/JS + Web Crypto API, GitHub Actions. Zero external runtime dependencies.
-- **Built By:** Usman Bamidele (Solo Builder — FUNAAB)
