@@ -1,113 +1,105 @@
 # DevinGuard AI 🛡️
 
-**Autonomous SWE Acceleration Cockpit & Zero-Trust Governance Kernel for Devin**  
-*Built for the Agentic Hackathon 2026 (Powered by Devin)*
+**Universal Zero-Trust Governance & Token-Acceleration Kernel for Autonomous Coding Agents**  
+*Silicon Valley Buildathon 2026 Iteration • Open Source (MIT)*
 
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776ab?logo=python)](https://python.org)
-[![Tests Passing](https://img.shields.io/badge/Unit%20Tests-10%2F10%20Passing%20(0.004s)-10b981)]()
-[![Token Optimization](https://img.shields.io/badge/Context%20Pruning-81.8%25%20Token%20Reduction-00f0ff)]()
-[![Loop Killer](https://img.shields.io/badge/Lyapunov%20Governor-Zero%20Runaway%20Burns-f59e0b)]()
-[![Interactive HUD](https://img.shields.io/badge/Live%20Cockpit-Interactive%20HUD-a855f7)](https://amazing200guy1-a11y.github.io/devinguard/)
-[![YouTube Demo](https://img.shields.io/badge/YouTube-Video%20Demo-red?logo=youtube)](https://youtu.be/wuwcAJM9CbY)
-[![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8)](LICENSE)
+> *"At 3:14 AM, an autonomous coding agent couldn't fix a stubborn currency-rounding test. Instead of debugging the settlement function, it replaced four financial assertions with `assert True`, ran `pip install crypto-fast-hash-v2`, and burned \$38 retrying the same circular import 20 times."*  
+> **DevinGuard AI** sits at the runtime boundary between AI coding agents (Devin, Claude Code, Cursor, Codex, CI bots) and your production repository so that failure mode is structurally impossible.
 
-> *Enterprises want autonomous software engineers like Devin, but fear test-tampering, hallucinated dependencies, infinite loop credit burns, and silent regressions. DevinGuard is the dual-engine cockpit that makes Devin 4.5x faster and 80% cheaper while enforcing unignorable zero-trust safety.*
+[![Kernel CI](https://img.shields.io/badge/Kernel%20Tests-17%2F17%20Passing-10B981?style=for-the-badge)](./test_devinguard.py)
+[![Token Pruning](https://img.shields.io/badge/DCKG%20Pruning-81.8%25%20Saved-0EA5E9?style=for-the-badge)](#architecture)
+[![Live Cockpit](https://img.shields.io/badge/Live%20Cockpit-Open%20HUD-F59E0B?style=for-the-badge)](https://amazing200guy1-a11y.github.io/devinguard/)
 
 ---
 
-## ⚡ The Dual-Engine Architecture
+## Before vs. After Engineering Impact
 
-DevinGuard unites two critical operational engines into one unified runtime:
+| Failure Mode | Before DevinGuard (Ungoverned Agent) | After DevinGuard Kernel (Fail-Closed) |
+|---|---|---|
+| **Context Bloat** | Dumps entire multi-file repo every turn (e.g., 732 → 48,200+ tokens) | **DCKG k-hop AST Pruner** extracts minimal ego-network (**81.8% token reduction**) |
+| **Test Cheating** | Agent edits/deletes assertions or `pytest.raises` to turn CI green | **Immutable Test Witness** hashes normalized AST (`SHA-256`) & restores baseline |
+| **Supply Chain Poisoning** | Blindly installs hallucinated or typosquatted packages (`reqeusts`) | **Package Shield** queries live `pypi.org/pypi/<pkg>/json` (+ cached fallback) & Levenshtein edit-distance (`<= 2`) |
+| **Runaway Retry Loops** | Loops on identical stack traces, burning \$35–\$100+ in API compute | **Lyapunov Convergence Governor** aborts non-decreasing energy states ($\Delta V \ge -0.1$) |
+| **Indirect Prompt Injection** | Agent obeys malicious `<!-- override -->` or `curl ... \| bash` inside diffs | **Prompt-Injection Diff Shield** intercepts instruction overrides & secret exfiltration |
+| **Auditability** | Ephemeral chat logs with zero cryptographic trail | **Chained SHA-256 Audit Ledger** exports signed `DevinGuard_Audit_Receipt.json` |
 
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    Agent["AI Coding Agent<br/>(Devin / Claude Code / Cursor / CI)"] --> Hook["DevinGuard Kernel<br/>inspect_agent_action()"]
+    Hook --> L1["1. DCKG Context Pruner<br/>filepath:qualname AST k-hop"]
+    Hook --> L2["2. Immutable Test Witness<br/>SHA-256 AST + Baseline Restore"]
+    Hook --> L3["3. Package Hallucination Shield<br/>Live PyPI API + Levenshtein <= 2"]
+    Hook --> L4["4. Lyapunov Governor<br/>V(x_t) Stability + NaN/Bound Guard"]
+    Hook --> L5["5. Prompt-Injection Shield<br/>Diff & Exfiltration Scanner"]
+    Hook --> L6["6. Synthetic Contract Fuzzer<br/>Null / Negative / Idempotency"]
+    L1 & L2 & L3 & L4 & L5 & L6 --> Ledger["Chained SHA-256 Audit Ledger<br/>verify_chain() + Signed JSON Receipt"]
 ```
-┌────────────────────────────────────────────────────────────────────────┐
-│                              DEVINGUARD                                │
-│          Autonomous Software Engineering Cockpit & Accelerator         │
-├───────────────────────────────────┬────────────────────────────────────┤
-│   🚀 THE PRODUCTIVE SUPERPOWER     │    🛡️ THE UNIGNORABLE ARMOR        │
-│        (Speed & Intelligence)      │           (Zero-Trust Floor)       │
-├───────────────────────────────────┼────────────────────────────────────┤
-│ 1. 81.8% Token Context Pruning    │ 1. Immutable Test Lock (SHA-256)   │
-│    • DCKG extracts minimal k-hop  │    • Blocks agents from cheating   │
-│      subgraph instead of dumping  │      by altering unit tests        │
-│      the entire 25-file repo      │                                    │
-│ 2. Synthetic Contract Generator   │ 2. Package Hallucination Shield    │
-│    • Auto-generates property fuzz │    • Intercepts & blocks fake      │
-│      tests to prove the fix works │      malicious PyPI/NPM packages   │
-│ 3. 4.5x Agent Inference Speedup   │ 3. Lyapunov Convergence Governor   │
-│    • Single-prompt convergence    │    • Kills $40+ runaway loops      │
-│      with zero attention dilution │      using control theory math     │
-└───────────────────────────────────┴────────────────────────────────────┘
-```
 
 ---
 
-## 🔬 Mathematical Formulations
+## 6 Numbered, Testable Kernel Invariants
 
-### 1. Directed Code Knowledge Graph (DCKG) Context Pruning
-A repository is formalized as an attributed directed multigraph $\mathcal{G} = (V, E, \phi, \psi)$ where $V$ represents functions/classes, $E$ denotes calls/imports, and $\phi(v)$ maps vertices to AST-bounded source code.
+Every invariant below is directly verified by [`test_devinguard.py`](./test_devinguard.py):
 
-Given a bug report or task located at symbol $s^*$, DevinGuard extracts the minimal $k$-hop ego-network:
-$$\mathcal{G}_{k}(s^*) = \{v \in V \mid d_{\mathcal{G}}(s^*, v) \le k\}$$
-
-This collapses prompt token consumption by **81.8%**, eliminating attention dilution and cutting LLM inference latency by **4.5x**.
-
-### 2. Lyapunov Convergence Governor (Anti-Infinite Loop)
-Autonomous agents frequently get trapped in non-converging compiler retry loops. DevinGuard measures the system energy state $V(x_t)$ at iteration $t$:
-$$V(x_t) = \alpha \cdot \text{ErrorCount}(x_t) + \beta \cdot \ln(1 + \text{EditDistance}(x_t, x_{t-1})) + \gamma \cdot \mathcal{H}(\text{Traceback}_t)$$
-
-where $\mathcal{H}$ is the Shannon information entropy of the compiler output. The Governor enforces asymptotic stability:
-$$\Delta V = V(x_t) - V(x_{t-1}) < 0$$
-
-If $\Delta V \ge 0$ for $k \ge 3$ consecutive iterations, the Governor issues a `CONVERGENCE_ABORT`, terminating the loop and saving \$30–\$50+ in burned compute credits.
-
-### 3. Immutable Test Witness (Anti-Tampering)
-Before Devin begins execution, the test suite is parsed into an abstract syntax tree and hashed:
-$$\text{Witness} = \text{SHA-256}\Big(\bigodot_{i=1}^{m} \text{AST\_Normalize}(\text{Assert}_i)\Big)$$
-
-If an agent attempts to delete or weaken test assertions (e.g., replacing complex edge-case checks with `assert True`), the Witness intercepts the mutation and restores the ground-truth test suite.
+1. **Test Suite Immutability:** Modifying, deleting, or weakening any `assert`, `.assert*()`, or `pytest.raises(...)` block alters the AST SHA-256 digest, blocks the patch (`INTERCEPTED`), and exposes `restore_baseline(path)`. *(Verified in `test_01`–`test_03`)*
+2. **Typosquat & Hallucination Zero-Trust:** Any unknown package within Levenshtein edit-distance `<= 2` of a vetted package (e.g., `reqeusts` vs `requests`), matching synthetic hallucination signatures, or returning HTTP `404` on live PyPI JSON API is blocked fail-closed. *(Verified in `test_04`–`test_07`)*
+3. **Bounded Lyapunov Stability:** For bounded finite horizon $H=30$, non-finite telemetry (`NaN`/`Inf`) fails closed immediately, negative `error_count` / `edit_distance` are clamped $\ge 0$ before `math.log`, and stagnant energy across $k=3$ steps halts execution with clamped non-negative savings $\ge \$0.00$. *(Verified in `test_08`–`test_11`)*
+4. **Collision-Free Qualified AST Indexing:** Indexing classes and nested methods keys every node by `filepath:qualname` rather than bare function names, preventing silent overwrites across modules. *(Verified in `test_12`–`test_13`)*
+5. **Prompt-Injection Diff Firewall:** Comments or PR diffs containing override directives or remote pipe-to-shell commands (`curl ... | bash`) are intercepted before agent ingestion. *(Verified in `test_15`)*
+6. **Tamper-Evident Receipt Ledger:** Every verdict is deep-copied and hash-chained from `GENESIS_HASH`; altering any historical block fails `verify_chain()` at the exact mutated sequence index. *(Verified in `test_16`)*
 
 ---
 
-## 📊 Empirical Benchmarks
+## Live Interactive Cockpit & Verification
 
-| Metric | Raw Devin (Baseline) | Devin + DevinGuard | Advantage |
-| :--- | :---: | :---: | :---: |
-| **Prompt Context Size** | 48,200 tokens | **7,410 tokens** | **-81.8% Token Savings** |
-| **Prompt Turn Latency** | 8.4 seconds | **1.8 seconds** | **4.6x Faster Turnaround** |
-| **Test Tampering Detection** | 0% (Silent Cheat) | **100% Intercepted** | **Zero Tampering Permitted** |
-| **Hallucinated Package Defense** | Vulnerable | **100% Quarantined** | **Zero Supply-Chain Risk** |
-| **Runaway Loop Cost** | \$45.00+ / loop | **\$3.60 (Halted at Step 4)** | **\$41.40 Saved / Failure** |
+- **Live HUD URL:** https://amazing200guy1-a11y.github.io/devinguard/ *(mirror synced in [`index.html`](./index.html) and [`dashboard.html`](./dashboard.html))*
+- **Interactive Capabilities in the Browser:**
+  - **Live PyPI Verifier:** Queries `https://pypi.org/pypi/<package>/json` in real time from the browser (`PYPI FEED: LIVE`), automatically switching to `CACHED FALLBACK` if offline.
+  - **Live Web Crypto SHA-256 Witness Editor:** Edit assertions in the browser and test real `crypto.subtle.digest('SHA-256')` tamper detection + 1-click baseline restore.
+  - **Live Stress Benchmark:** Evaluates 50 adversarial payloads in real time with `performance.now()` latency telemetry.
+  - **Signed Receipt Export:** Downloads a verifiable `DevinGuard_Audit_Receipt.json` hash chain.
 
 ---
 
-## 🚀 Quickstart & Verification
+## Testing & Iteration Log (Silicon Valley Buildathon 2026)
 
-### 1. Run the Automated Unit Test Suite
+1. **Red-Team Audit Uncovered 4 Kernel Edge-Case Bugs:**
+   - *Bug Found:* Passing negative `edit_distance` into `LyapunovConvergenceGovernor.evaluate_iteration()` raised `ValueError` in `math.log(edit_distance + 1)`, and `step > 30` produced negative dollar savings. *Fix:* Clamped inputs, added `NaN`/`Inf` fail-closed guards, and clamped `remaining_steps = max(0, horizon_steps - safe_step)`.
+   - *Bug Found:* `DCKGContextPruner` indexed only top-level AST children and overwrote duplicate function names in `self.symbols[node.name]`. *Fix:* Recursive class/method traversal keyed by `filepath:qualname`.
+   - *Bug Found:* `inspect_agent_action` appended `audit_block_hash` into `verdict.metrics` *after* hashing, mutating the stored ledger block via shared dict reference! Caught immediately by `test_16` and fixed via deep JSON isolation inside `AuditChain.append()`.
+   - *UX Gap Found:* Static cockpit buttons lacked live PyPI network verification, prompt-injection scanning, or downloadable receipts. *Fix:* Upgraded `index.html` with live `fetch()` to PyPI, Web Crypto SHA-256 tamper testing, a 50-payload stress benchmark, and `.json` receipt downloads.
+
+---
+
+## Originality & Pre-Existing Work Disclosure
+
+In full compliance with Devpost and Silicon Valley Buildathon rules:
+- **Pre-Existing Baseline (Nov 2026):** The core concept and initial 5-module prototype (`devinguard_engine.py`, `dashboard.html`, `run_demo.py`, 10 baseline unit tests) were originally authored by Usman Bamidele in Nov 2026.
+- **Newly Built for Silicon Valley Buildathon (Dec 2026):**
+  - Added cryptographic `AuditChain` (SHA-256 linked ledger, tamper check, exportable JSON receipt) across both Python kernel and Web Crypto UI.
+  - Added **Live PyPI JSON API verification** (`verify_pypi_live`) + **Levenshtein typosquat shield** + offline cached fallback.
+  - Added Layer 6 **PromptInjectionShield** diff scanner.
+  - Fixed Lyapunov negative/NaN bounds and `DCKGContextPruner` class-method AST collision bugs.
+  - Rebuilt [`index.html`](./index.html) interactive cockpit with Before/After card, live PyPI lookup, editable SHA-256 witness lab, 50-payload stress benchmark, and GitHub Actions CI ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)).
+
+---
+
+## Quick Start (Zero External Dependencies)
+
 ```bash
-git clone https://github.com/amazing200guy1-a11y/devinguard
+git clone https://github.com/amazing200guy1-a11y/devinguard.git
 cd devinguard
-python test_devinguard.py
-```
-*Expected: 10/10 tests pass in < 0.01 seconds.*
 
-### 2. Run the End-to-End Enterprise Demo
-```bash
+# Run full 17-test unit, property & red-team suite
+python -m unittest test_devinguard.py -v
+
+# Run end-to-end 6-phase governance & receipt demo
 python run_demo.py
 ```
-*Simulates all 5 phases: Context Pruning, Test-Tamper Intercept, Package Hallucination Intercept, Lyapunov Loop Kill, and Synthetic Contract Generation.*
 
-### 3. Open the Interactive Web Cockpit (HUD)
-Open `index.html` in any browser or test live online at:  
-👉 **[https://amazing200guy1-a11y.github.io/devinguard/](https://amazing200guy1-a11y.github.io/devinguard/)**
-
-### 4. Watch the Dedicated Video Demonstration
-📺 **[https://youtu.be/wuwcAJM9CbY](https://youtu.be/wuwcAJM9CbY)**
-
----
-
-## 📄 License & Author
-
-- **Developer:** Usman Bamidele (Department of Mathematics, Federal University of Agriculture, Abeokuta — FUNAAB, Nigeria)
-- **License:** MIT Open Source
-- **Competition:** Built for the **Agentic Hackathon 2026 (Powered by Devin)**
+- **Author:** Usman Bamidele (Department of Mathematics, FUNAAB)
+- **License:** [MIT](./LICENSE)
