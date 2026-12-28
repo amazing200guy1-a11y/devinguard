@@ -674,7 +674,14 @@
       padding: 10px 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
       color: var(--text);
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
+    }
+
+    #receipt-ledger-body td:nth-child(1),
+    #receipt-ledger-body td:nth-child(2),
+    #receipt-ledger-body td:nth-child(3),
+    #receipt-ledger-body td:nth-child(5) {
+      white-space: nowrap;
     }
 
     .code-box {
