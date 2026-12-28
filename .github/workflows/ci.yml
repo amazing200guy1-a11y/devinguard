@@ -15,7 +15,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run Unit, Property & Red-Team Suite
-        run: python -m unittest test_devinguard.py -v
+      - name: Compile & Test C++17 Zero-Heap Fixed-Point Kernel
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror kernel/test_fixed.cpp -o kernel/test_fixed
+          ./kernel/test_fixed
+      - name: Run Unit, Property, MCP & Red-Team Suite
+        run: python -B -m unittest test_devinguard.py test_mcp.py -v
+      - name: Run Empirical Real-Codebase & Live PyPI Benchmark
+        run: python -B benchmark_empirical.py
       - name: Run End-to-End Governance Demo
-        run: python run_demo.py
+        run: python -B run_demo.py
