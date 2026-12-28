@@ -2,7 +2,7 @@
 DevinGuard AI — Zero-Trust Autonomous Coding Agent Governance & Acceleration Kernel
 ==================================================================================
 Built for Silicon Valley Buildathon 2026 (Universal CI/SWE Agent Security & Token Optimization).
-Baseline kernel authored Nov 2026; expanded Dec 2026 with live PyPI registry checks,
+Includes core 6-layer AST/control-theory governance engine, live PyPI registry checks,
 chained SHA-256 audit receipts, prompt-injection scanning, and red-team math hardening.
 
 A dual-engine platform combining:

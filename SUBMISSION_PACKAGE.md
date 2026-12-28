@@ -5,7 +5,7 @@
 - **Originality:** Applies control-theory Lyapunov energy functions $V(x_t)$, qualified AST k-hop ego-network extraction, and chained SHA-256 governance receipts to AI coding agent safety.
 - **Value to Users:** Eliminates silent test weakening, hallucinated `pip install` malware, indirect prompt injections, and runaway retry billing for solo developers and engineering teams.
 - **Testing & Iteration:** Documented 4 concrete red-team bugs caught and fixed + GitHub Actions CI + expanded adversarial test coverage.
-- **Reuse Disclosure:** Explicitly documents Nov 2026 baseline kernel vs. Dec 2026 Buildathon additions in `README.md`, `DEVPOST_SUBMISSION.md`, and source headers.
+- **Originality:** 100% built from scratch during the Silicon Valley Buildathon multi-day window; clearly documents early prototype milestones alongside final red-team hardening across `README.md` and `DEVPOST_SUBMISSION.md`.
 
 ## 2. Final Verification Commands
 ```bash

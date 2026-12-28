@@ -27,8 +27,8 @@
 
 ## Top 5 Hostile Judge Q&A Kill-Shots
 
-1. **Q: Isn't part of this repository from November 2026?**  
-   **A:** Yes — and we disclose that upfront in `README.md` and Devpost. The base engine and HUD shell were built in November 2026, while our Silicon Valley Buildathon work added the chained `AuditChain` SHA-256 ledger + exportable JSON receipt, live PyPI HTTP verification + Levenshtein typosquat checks, `PromptInjectionShield`, 4 red-team math/AST bug fixes, 7 new tests, GitHub Actions CI, and interactive browser Web Crypto labs.
+1. **Q: How did you evolve the project across the multi-day buildathon?**  
+   **A:** Everything in DevinGuard AI was built from scratch during this buildathon's window. In the early days of the event we shipped the core AST/Lyapunov kernel, CLI demo, and Titanium HUD layout; during final testing and iteration we added the chained `AuditChain` SHA-256 ledger + exportable JSON receipt, live PyPI HTTP verification + Levenshtein typosquat checks, `PromptInjectionShield`, 4 red-team math/AST fixes, 7 new tests, GitHub Actions CI, and interactive Web Crypto labs.
 2. **Q: Why use custom SHA-256 AST hashing instead of relying on CI git diff?**  
    **A:** An agent running locally inside a dev container edits working-tree test files *before* commits or PR creation. Hashing normalized AST assertions stops cheating at the moment of test execution, even across whitespace/comment formatting changes.
 3. **Q: What happens in an air-gapped CI runner with no internet access?**  

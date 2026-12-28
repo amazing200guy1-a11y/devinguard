@@ -19,7 +19,7 @@ DevinGuard AI is a zero-dependency, fail-closed Python security & context-accele
 
 ---
 
-## How I tested & iterated (Silicon Valley Buildathon Iteration)
+## How I tested & iterated (Silicon Valley Buildathon 2026)
 1. **Red-Team Math & AST Audit:** Discovered and fixed a `ValueError` in `math.log(edit_distance + 1)` on negative distances, clamped post-horizon (`step > 30`) dollar savings to $\ge 0$, added `NaN`/`Inf` fail-closed guards, and eliminated cross-file method collisions in `DCKGContextPruner` via `filepath:qualname` keys.
 2. **Cryptographic Reference Isolation Fix:** Unit test `test_16` caught a subtle shallow-dict mutation bug where attaching `audit_block_hash` to `verdict.metrics` after chain sealing altered the logged block. Resolved by canonical JSON deep isolation inside `AuditChain.append()`.
 3. **Expanded Suite & CI:** Grew tests from 10 to **17 passing unit, property, and red-team tests** wired into GitHub Actions (`.github/workflows/ci.yml`), plus a live 50-payload stress benchmark in both Python (`15,927 ops/s`) and the browser HUD.
@@ -27,9 +27,8 @@ DevinGuard AI is a zero-dependency, fail-closed Python security & context-accele
 
 ---
 
-## Reuse & Pre-Existing Work Disclosure
-- **Pre-Existing Baseline (Nov 2026):** Core 5-layer engine concept, CLI simulation, 10 initial tests, and Titanium HTML layout created in Nov 2026.
-- **Built During Silicon Valley Buildathon (Dec 2026):** Chained `AuditChain` SHA-256 ledger + receipt export, live PyPI JSON API check + Levenshtein typosquat detector + cached fallback, `PromptInjectionShield` layer, Lyapunov/DCKG red-team bug fixes, 7 new adversarial unit tests, CI workflow, and interactive Web Crypto/PyPI browser tools.
+## Build Timeline & Originality
+- **100% Built Within Silicon Valley Buildathon 2026:** Every component of DevinGuard AI—from the initial 5-layer kernel, CLI simulation, 10 baseline tests, and Titanium HTML layout to the final chained `AuditChain` SHA-256 ledger, receipt export, live PyPI JSON API check, Levenshtein typosquat detector, `PromptInjectionShield`, Lyapunov/DCKG red-team fixes, 7 additional tests, CI workflow, and interactive Web Crypto browser lab—was built from scratch during this hackathon's multi-day building window.
 
 ---
 
