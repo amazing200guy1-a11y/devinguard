@@ -29,7 +29,7 @@ I built **DevinGuard AI** from scratch during this hackathon to pair a **token-p
 
 ## How we built it
 
-- **Zero-Dependency Kernel (`Python 3.12` stdlib):** Pure `ast`, `hashlib`, `json`, `math`, `urllib.request`, and `unittest` — zero third-party runtime dependencies so governance never introduces its own supply-chain risk.
+- **Zero-Dependency Kernel (`C++17` + `Python 3.12` stdlib):** Stack-only `Q16.16` `__int128` Lyapunov governor (`kernel/lyapunov_fixed.hpp`, compiled with `-Wall -Wextra -Werror`), JSON-RPC 2.0 stdio MCP server (`devinguard_mcp.py`), and pure Python `ast`, `hashlib`, `urllib.request`, and `unittest` — zero third-party runtime dependencies.
 - **Cryptographic Verification & Audit Ledger:** Canonical JSON serialization + `SHA-256` hash-chaining in Python (`AuditChain`) mirrored in the browser cockpit via the **Web Crypto API (`crypto.subtle.digest`)**.
 - **Interactive Titanium Web Cockpit (`index.html`):** Zero-install dark UI deployed on GitHub Pages featuring a **Before vs. After Impact Card**, live **PyPI JSON API verifier**, **Interactive Web Crypto Assertion Tamper Lab**, **Prompt-Injection Scanner**, **50-Payload Live Stress Benchmark**, and **1-Click Signed JSON Audit Receipt download**, wired to **GitHub Actions CI**.
 
@@ -44,8 +44,8 @@ Testing and red-teaming drove major architectural hardening during the buildatho
 
 ## Accomplishments that we're proud of
 
-- **17/17 Passing Automated & Red-Team Tests in `0.016s`:** Covers invariant enforcement, `NaN`/negative bounds, AST isolation, offline PyPI fallback, prompt-injection defense, and hash-chain tampering, verified automatically via GitHub Actions CI.
-- **Empirical 81.8% Prompt Token Compression:** Verified by `run_demo.py` (`732 -> 133 tokens`) and multi-file test suites (`>80%` pruning with full `filepath:qualname` dependency preservation).
+- **24/24 Passing Automated & Red-Team Tests:** `17` core/red-team Python tests + `2` MCP stdio tests (`~0.015s`), plus `5` strict `-Wall -Wextra -Werror` C++17 fixed-point kernel invariants, verified automatically via GitHub Actions CI.
+- **Empirical 88.8% Real-Dataset Prompt Compression:** Verified across 11 real Python/stdlib modules (`542` qualified symbols indexed in `167 ms`, shrinking `106,932 -> 11,982` tokens via `benchmark_empirical.py`), alongside real live `pypi.org` HTTP 404 hallucination catches.
 - **Sub-Millisecond Stress Throughput:** Evaluates 50 adversarial package payloads in **`3.21 ms` (`15,585 ops/sec`)** in the Python kernel and **`4.20 ms` (`11,905 ops/sec`)** inside the live browser cockpit.
 - **Real Live PyPI + Web Crypto Proof:** Judges can test live `pypi.org` package checks, edit assertions to trip SHA-256 rollback protection, and download a chained JSON audit receipt directly from the GitHub Pages HUD.
 
