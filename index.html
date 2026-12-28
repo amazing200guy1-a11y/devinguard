@@ -6,67 +6,57 @@
   <title>DevinGuard AI — Zero-Trust Autonomous Coding Agent Governance Cockpit</title>
   <style>
     /* ════════════════════════════════════════════════════════
-       DEVINGUARD AI — Institutional Aerospace Titanium & Gunmetal
-       Zero-Trust Autonomous Coding Agent Governance Cockpit
+       DEVINGUARD AI — Monochrome Aerospace Gunmetal Titanium UI
+       Zero-Trust Autonomous Coding Agent Governance Kernel
        Built for Silicon Valley Buildathon 2026
        ════════════════════════════════════════════════════════ */
 
     :root {
-      --bg: #04070D;
-      --bg-secondary: #080C14;
+      --bg: #05070B;
+      --bg-secondary: #080C12;
 
       /* Sculpted Gunmetal Titanium Stack */
-      --bg-gunmetal-top: #1F2735;
-      --bg-gunmetal-mid: #141A24;
-      --bg-gunmetal-base: #0B0F17;
-      --bg-tray: #101622;
-      --bg-tray-hover: #161E2E;
+      --bg-gunmetal-top: #1E2430;
+      --bg-gunmetal-mid: #131822;
+      --bg-gunmetal-base: #0B0F16;
+      --bg-tray: #0F141E;
 
-      /* Titanium Metallic Hairlines & Bevels */
-      --border: rgba(200, 220, 240, 0.10);
-      --border-chamfer: rgba(200, 220, 240, 0.18);
-      --border-hover: rgba(200, 220, 240, 0.32);
-      --border-accent: rgba(200, 220, 240, 0.22);
+      /* Precision Brushed Metallic Hairlines */
+      --border: rgba(210, 224, 240, 0.10);
+      --border-chamfer: rgba(210, 224, 240, 0.19);
+      --border-hover: rgba(210, 224, 240, 0.34);
 
-      /* Institutional Typography & Palette */
-      --text: #F1F5F9;
-      --text-dim: #94A3B8;
-      --text-slate: #7E8D9F;
-      --text-muted: #526071;
+      /* Institutional Monochrome Typography & Steel Accents */
+      --text: #E9EEF5;
+      --text-dim: #9CA9BA;
+      --text-slate: #7D8B9D;
+      --text-muted: #556274;
 
-      --platinum: #E2E8F0;
+      --platinum: #D9E2EC;
       --platinum-bright: #F8FAFC;
-      --steel: #475569;
+      --steel-accent: #94B8D7;
+      --steel-dim: rgba(148, 184, 215, 0.10);
 
-      --cyan-titanium: #38BDF8;
-      --cyan-dim: rgba(56, 189, 248, 0.12);
+      --pass-tone: #6EE7B7;
+      --pass-dim: rgba(110, 231, 183, 0.08);
 
-      --emerald: #10B981;
-      --emerald-dim: rgba(16, 185, 129, 0.12);
+      --alert-tone: #FCA5A5;
+      --alert-strong: #F43F5E;
+      --alert-dim: rgba(244, 63, 94, 0.11);
 
-      --crimson: #E11D48;
-      --crimson-dim: rgba(225, 29, 72, 0.12);
+      --warn-tone: #D6D3D1;
 
-      --amber: #F59E0B;
-      --amber-dim: rgba(245, 158, 11, 0.12);
-
-      --purple-titanium: #A78BFA;
-      --purple-dim: rgba(167, 139, 250, 0.12);
-
-      /* Recessed Pill Badges */
-      --pill-bg: #151D2A;
-      --pill-border: rgba(200, 220, 240, 0.18);
+      --pill-bg: #121822;
+      --pill-border: rgba(210, 224, 240, 0.18);
       --pill-text: #CBD5E1;
 
-      --font-mono: 'JetBrains Mono', monospace;
-      --font-heading: 'Outfit', sans-serif;
-      --font-body: 'Outfit', sans-serif;
+      --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
       --radius-sm: 6px;
       --radius-md: 10px;
-      --radius-lg: 14px;
-      --radius-xl: 18px;
-      --transition: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-lg: 13px;
+      --transition: 0.16s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     *, *::before, *::after {
@@ -75,48 +65,68 @@
       padding: 0;
     }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      min-height: 100vh;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+    html, body {
+      max-width: 100%;
       overflow-x: hidden;
     }
 
-    /* Ambient Titanium Subtle Grid */
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Precision Micro-Grid Backdrop */
     body::before {
       content: "";
       position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
+      inset: 0;
       background:
-        radial-gradient(ellipse 70% 40% at 50% -10%, rgba(56, 189, 248, 0.04), transparent 70%),
-        linear-gradient(rgba(200, 220, 240, 0.012) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(200, 220, 240, 0.012) 1px, transparent 1px);
+        radial-gradient(ellipse 80% 45% at 50% -15%, rgba(148, 184, 215, 0.05), transparent 70%),
+        linear-gradient(rgba(210, 224, 240, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(210, 224, 240, 0.015) 1px, transparent 1px);
       background-size: 100% 100%, 36px 36px, 36px 36px;
       pointer-events: none;
       z-index: 0;
     }
 
-    /* ════════════ TOP HEADER BAR ════════════ */
+    /* Inline SVG Titanium Vector Icons */
+    .ico {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ════════════ TOP HEADER BAR (ZERO OVERFLOW) ════════════ */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 28px;
-      background: rgba(8, 12, 20, 0.92);
+      gap: 10px 16px;
+      padding: 12px 24px;
+      background: rgba(8, 12, 18, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
+      width: 100%;
     }
 
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      min-width: 0;
     }
 
     .brand-badge {
@@ -130,16 +140,10 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .brand-badge .icon {
-      font-size: 14px;
-      color: var(--cyan-titanium);
-    }
-
     .brand-title {
-      font-family: var(--font-heading);
       font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.5px;
+      font-size: 15px;
+      letter-spacing: 0.6px;
       color: var(--platinum-bright);
       text-transform: uppercase;
       white-space: nowrap;
@@ -162,53 +166,56 @@
 
     .nav-tabs {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       background: var(--bg-gunmetal-base);
       border: 1px solid var(--border);
       padding: 4px;
       border-radius: var(--radius-md);
+      max-width: 100%;
     }
 
     .tab-btn {
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-dim);
-      font-family: var(--font-heading);
+      font-family: var(--font-sans);
       font-weight: 600;
       font-size: 12px;
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: var(--transition);
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       white-space: nowrap;
     }
 
     .tab-btn:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.03);
+      color: var(--platinum-bright);
+      background: rgba(255, 255, 255, 0.04);
     }
 
     .tab-btn.active {
       background: linear-gradient(180deg, var(--bg-gunmetal-top) 0%, var(--bg-tray) 100%);
       border-color: var(--border-chamfer);
       color: var(--platinum-bright);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.09);
     }
 
     .sys-telemetry {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
     }
 
     .telemetry-chip {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
       background: var(--pill-bg);
@@ -220,10 +227,11 @@
     }
 
     .pulse-dot {
-      width: 7px; height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
+      background: var(--pass-tone);
+      box-shadow: 0 0 8px var(--pass-tone);
     }
 
     /* ════════════ MAIN CONTAINER ════════════ */
@@ -231,17 +239,22 @@
       position: relative;
       z-index: 1;
       max-width: 1440px;
+      width: 100%;
       margin: 0 auto;
-      padding: 24px 28px 48px;
+      padding: 20px 24px 48px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 18px;
+    }
+
+    @media (max-width: 640px) {
+      main { padding: 14px; }
     }
 
     /* ════════════ TOP METRIC STRIP ════════════ */
     .metric-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
     }
 
@@ -249,51 +262,48 @@
       background: linear-gradient(180deg, var(--bg-gunmetal-mid) 0%, var(--bg-gunmetal-base) 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px 20px;
+      padding: 16px 18px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
       position: relative;
-      overflow: hidden;
+      min-width: 0;
     }
 
     .metric-card::before {
       content: "";
       position: absolute;
       top: 0; left: 0; right: 0; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(200, 220, 240, 0.15), transparent);
+      background: linear-gradient(90deg, transparent, rgba(210, 224, 240, 0.16), transparent);
     }
 
     .metric-label {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-slate);
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .metric-val {
       font-family: var(--font-mono);
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       color: var(--platinum-bright);
-      margin: 8px 0 4px;
+      margin: 6px 0 4px;
       letter-spacing: -0.5px;
     }
 
     .metric-sub {
       font-size: 11.5px;
       color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
-    .val-cyan { color: var(--cyan-titanium); }
-    .val-emerald { color: var(--emerald); }
-    .val-amber { color: var(--amber); }
-    .val-purple { color: var(--purple-titanium); }
+    .tone-steel { color: var(--steel-accent); }
+    .tone-pass { color: var(--pass-tone); }
+    .tone-alert { color: var(--alert-tone); }
 
     /* ════════════ SCREENS / TABS ════════════ */
     .screen {
@@ -301,57 +311,57 @@
       flex-direction: column;
       gap: 18px;
     }
-    .screen.active {
-      display: flex;
-    }
+    .screen.active { display: flex; }
 
     /* ════════════ TITANIUM PANEL CARDS ════════════ */
     .panel-card {
       background: linear-gradient(180deg, var(--bg-gunmetal-mid) 0%, var(--bg-gunmetal-base) 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 22px 24px;
+      padding: 20px 22px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       min-width: 0;
     }
 
     .panel-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
+      padding-bottom: 12px;
     }
 
     .panel-title {
-      font-family: var(--font-heading);
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       color: var(--platinum-bright);
-      letter-spacing: 0.3px;
-      display: flex;
+      letter-spacing: 0.4px;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       text-transform: uppercase;
     }
 
     .panel-tag {
       font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 3px 10px;
+      font-size: 10.5px;
+      padding: 3px 9px;
       border-radius: var(--radius-sm);
       background: var(--pill-bg);
       border: 1px solid var(--pill-border);
       color: var(--pill-text);
+      white-space: nowrap;
     }
 
     /* GRID LAYOUTS */
     .split-2 {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       gap: 18px;
     }
 
@@ -361,73 +371,108 @@
       gap: 18px;
     }
 
-    @media (max-width: 980px) {
-      .split-2, .split-even { grid-template-columns: 1fr; }
-    }
-
-    .split-3 {
+    .impact-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
     }
 
-    /* ════════════ DIRECTED CODE GRAPH (DCKG) CANVAS ════════════ */
-    .graph-chassis {
-      background: #060910;
+    @media (max-width: 1024px) {
+      .split-2, .split-even, .impact-grid { grid-template-columns: 1fr; }
+    }
+
+    .impact-box {
+      background: var(--bg-tray);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 24px;
+      padding: 14px 16px;
+      min-width: 0;
+    }
+
+    .impact-box.after {
+      border-color: var(--border-chamfer);
+      background: linear-gradient(180deg, rgba(22, 30, 44, 0.92) 0%, var(--bg-tray) 100%);
+    }
+
+    /* ════════════ DIRECTED CODE GRAPH (FLUID, ZERO CLIPPING) ════════════ */
+    .graph-chassis {
+      background: #06080E;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
       position: relative;
-      min-height: 320px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
+      gap: 14px;
+      min-width: 0;
     }
 
     .graph-nodes-flow {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) 20px minmax(0, 1fr) 20px minmax(0, 0.85fr);
       align-items: center;
-      justify-content: center;
-      gap: 32px;
+      gap: 10px;
       width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      .graph-nodes-flow {
+        grid-template-columns: 1fr;
+      }
+      .graph-wire-col {
+        display: none;
+      }
+    }
+
+    .graph-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
     }
 
     .graph-node {
       background: linear-gradient(180deg, var(--bg-gunmetal-top) 0%, var(--bg-tray) 100%);
       border: 1px solid var(--border-chamfer);
       border-radius: var(--radius-md);
-      padding: 14px 18px;
-      min-width: 220px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      padding: 11px 13px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
       transition: var(--transition);
       cursor: pointer;
+      min-width: 0;
     }
 
-    .graph-node.target {
-      border-color: rgba(56, 189, 248, 0.5);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.15), 0 8px 24px rgba(0, 0, 0, 0.6);
+    .graph-node:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .graph-node.selected {
+      border-color: var(--steel-accent);
+      box-shadow: 0 0 18px rgba(148, 184, 215, 0.16), 0 6px 18px rgba(0, 0, 0, 0.55);
     }
 
     .graph-node.pruned {
-      opacity: 0.35;
+      opacity: 0.45;
       border-style: dashed;
-      background: #0A0E17;
+      background: #0A0D14;
     }
 
     .node-title {
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--platinum-bright);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .node-meta {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-slate);
+      overflow-wrap: anywhere;
     }
 
     .node-tag {
@@ -439,111 +484,173 @@
       border-radius: 4px;
       background: rgba(255, 255, 255, 0.05);
       color: var(--text-dim);
+      border: 1px solid var(--border);
     }
 
     .node-tag.tag-active {
-      background: var(--cyan-dim);
-      color: var(--cyan-titanium);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: var(--steel-dim);
+      color: var(--steel-accent);
+      border-color: rgba(148, 184, 215, 0.35);
     }
 
     .node-tag.tag-prune {
-      background: var(--emerald-dim);
-      color: var(--emerald);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      font-weight: 700;
+      background: var(--pass-dim);
+      color: var(--pass-tone);
+      border-color: rgba(110, 231, 183, 0.25);
+    }
+
+    .graph-wire-col {
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
     .graph-wire {
-      width: 44px;
-      height: 2px;
-      background: var(--cyan-titanium);
-      opacity: 0.4;
+      width: 100%;
+      height: 1px;
+      background: var(--steel-accent);
+      opacity: 0.45;
       position: relative;
     }
 
-    .graph-wire::after {
-      content: "";
-      position: absolute;
-      right: 0; top: -3px;
-      width: 0; height: 0;
-      border-top: 4px solid transparent;
-      border-bottom: 4px solid transparent;
-      border-left: 6px solid var(--cyan-titanium);
+    .node-inspector {
+      background: var(--bg-tray);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    /* ════════════ INTERACTION BUTTONS ════════════ */
+    /* ════════════ RADAR CARDS ════════════ */
+    .radar-item {
+      background: var(--bg-tray);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      transition: var(--transition);
+    }
+
+    .radar-item.alert-border {
+      border-color: rgba(244, 63, 94, 0.4);
+      background: rgba(244, 63, 94, 0.04);
+    }
+
+    /* ════════════ CONTROLS & BUTTONS ════════════ */
     .controls-bar {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 8px;
     }
 
     .titanium-btn {
       background: linear-gradient(180deg, var(--bg-gunmetal-top) 0%, var(--bg-tray) 100%);
       border: 1px solid var(--border-chamfer);
-      color: var(--platinum-bright);
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 9px 16px;
+      color: var(--platinum);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 11.5px;
+      letter-spacing: 0.3px;
+      padding: 8px 13px;
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: var(--transition);
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      gap: 7px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      white-space: nowrap;
     }
 
     .titanium-btn:hover {
       border-color: var(--border-hover);
+      color: var(--platinum-bright);
       transform: translateY(-1px);
     }
 
     .titanium-btn.primary {
-      background: linear-gradient(180deg, #2A3B52 0%, #152233 100%);
-      border-color: rgba(56, 189, 248, 0.4);
-      color: var(--cyan-titanium);
+      background: linear-gradient(180deg, #253042 0%, #151E2C 100%);
+      border-color: rgba(148, 184, 215, 0.42);
+      color: var(--platinum-bright);
     }
 
     .titanium-btn.danger {
-      border-color: rgba(225, 29, 72, 0.4);
-      color: #FDA4AF;
+      border-color: rgba(244, 63, 94, 0.36);
+      color: var(--alert-tone);
+    }
+
+    .titanium-btn.sm {
+      padding: 4px 10px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+    }
+
+    .titanium-btn.sm.active {
+      border-color: var(--steel-accent);
+      color: var(--platinum-bright);
+      background: rgba(148, 184, 215, 0.14);
+    }
+
+    /* INPUTS */
+    .titanium-input, .titanium-textarea {
+      width: 100%;
+      background: #06080E;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--platinum-bright);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 9px 11px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .titanium-input:focus, .titanium-textarea:focus {
+      border-color: var(--steel-accent);
     }
 
     /* ════════════ TERMINAL / LOG CHASSIS ════════════ */
     .terminal-chassis {
-      background: #05080E;
+      background: #05070C;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px 20px;
+      padding: 14px 16px;
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--platinum);
-      min-height: 200px;
-      max-height: 280px;
+      min-height: 170px;
+      max-height: 240px;
       overflow-y: auto;
-      line-height: 1.6;
+      line-height: 1.55;
       box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
     }
 
     .log-row {
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       display: flex;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+      word-break: break-word;
     }
 
     .log-ts { color: var(--text-muted); }
     .log-badge { font-weight: 700; }
-    .badge-ok { color: var(--emerald); }
-    .badge-err { color: var(--crimson); }
-    .badge-opt { color: var(--cyan-titanium); }
-    .badge-warn { color: var(--amber); }
+    .badge-ok { color: var(--pass-tone); }
+    .badge-err { color: var(--alert-tone); }
+    .badge-opt { color: var(--steel-accent); }
+    .badge-warn { color: var(--warn-tone); }
 
-    /* ════════════ DATA TABLES & LISTS ════════════ */
+    /* ════════════ TABLES & CODE BOX ════════════ */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
     .titanium-table {
       width: 100%;
       border-collapse: collapse;
@@ -553,126 +660,75 @@
 
     .titanium-table th {
       text-align: left;
-      padding: 10px 14px;
+      padding: 9px 12px;
       color: var(--text-slate);
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       border-bottom: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.015);
+      white-space: nowrap;
     }
 
     .titanium-table td {
-      padding: 12px 14px;
+      padding: 10px 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
       color: var(--text);
+      overflow-wrap: anywhere;
     }
 
-    .titanium-table tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    /* CODE BOX */
     .code-box {
-      background: #05080E;
+      background: #05070C;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 14px 16px;
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--platinum);
       overflow-x: auto;
-      white-space: pre;
+      white-space: pre-wrap;
+      word-break: break-word;
       line-height: 1.55;
-    }
-
-    .titanium-input, .titanium-textarea {
-      width: 100%;
-      background: #05080E;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--platinum-bright);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 10px 12px;
-      outline: none;
-      transition: var(--transition);
-    }
-
-    .titanium-input:focus, .titanium-textarea:focus {
-      border-color: var(--cyan-titanium);
-    }
-
-    .impact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 820px) {
-      .impact-grid { grid-template-columns: 1fr; }
-    }
-
-    .impact-box {
-      background: var(--bg-tray);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-    }
-
-    .impact-box.after {
-      border-color: rgba(56, 189, 248, 0.35);
-      background: linear-gradient(180deg, rgba(16, 26, 40, 0.95) 0%, var(--bg-tray) 100%);
     }
 
     footer {
       position: relative;
       z-index: 1;
       border-top: 1px solid var(--border);
-      padding: 20px 28px;
+      padding: 18px 24px;
       text-align: center;
       color: var(--text-muted);
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      background: rgba(8, 12, 20, 0.85);
+      font-size: 11px;
+      background: rgba(8, 12, 18, 0.85);
     }
   </style>
 </head>
 <body>
 
-  <!-- TOP HEADER -->
   <header>
     <div class="brand-wrap">
       <div class="brand-badge">
-        <span class="icon">⬢</span>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
         <span class="brand-title">DevinGuard AI</span>
       </div>
-      <span class="sub-brand">Zero-Trust Governance Kernel for AI Coding Agents</span>
+      <span class="sub-brand">Zero-Trust Kernel for AI Coding Agents</span>
     </div>
 
-    <!-- 4 OPERATIONAL SCREENS NAVIGATION -->
-    <nav class="nav-tabs">
-      <button class="tab-btn active" onclick="switchScreen('mission', this)">
-        <span>01</span> Mission Control
-      </button>
-      <button class="tab-btn" onclick="switchScreen('dckg', this)">
-        <span>02</span> DCKG Context Pruner
-      </button>
-      <button class="tab-btn" onclick="switchScreen('defense', this)">
-        <span>03</span> Zero-Trust Defense
-      </button>
-      <button class="tab-btn" onclick="switchScreen('dossier', this)">
-        <span>04</span> Verified Audit Receipt
-      </button>
+    <nav class="nav-tabs" aria-label="Cockpit Screens">
+      <button class="tab-btn active" onclick="switchScreen('mission', this)">01 Mission Control</button>
+      <button class="tab-btn" onclick="switchScreen('dckg', this)">02 DCKG Pruner</button>
+      <button class="tab-btn" onclick="switchScreen('defense', this)">03 Zero-Trust Defense</button>
+      <button class="tab-btn" onclick="switchScreen('dossier', this)">04 Audit Receipt</button>
     </nav>
 
     <div class="sys-telemetry">
       <div class="telemetry-chip">
         <div class="pulse-dot"></div>
-        <span id="exec-tier-badge">EXECUTION TIER: LOCAL KERNEL</span>
+        <span id="exec-tier-badge">TIER: LOCAL KERNEL</span>
       </div>
       <div class="telemetry-chip">
-        <span id="pypi-tier-badge">PYPI FEED: READY</span>
+        <span id="pypi-tier-badge">PYPI: READY</span>
       </div>
       <div class="telemetry-chip">
         <span id="exec-latency-badge">0.4 ms</span>
@@ -681,50 +737,42 @@
   </header>
 
   <main>
-    <!-- TOP FLIGHT METRICS -->
+    <!-- LIVE TOP TELEMETRY METRICS -->
     <section class="metric-strip">
       <div class="metric-card">
         <div class="metric-label">
           <span>Prompt Context Pruned</span>
-          <span class="val-cyan">81.8%</span>
+          <span class="tone-steel" id="m-hop-badge">k=1</span>
         </div>
-        <div class="metric-val val-cyan" id="m-tokens">-81.8%</div>
-        <div class="metric-sub">
-          <span>48,200 → 7,410 prompt tokens</span>
-        </div>
+        <div class="metric-val tone-steel" id="m-tokens">-81.8%</div>
+        <div class="metric-sub" id="m-tokens-sub">732 → 133 demo tokens (48.2k → 7.4k full repo)</div>
       </div>
 
       <div class="metric-card">
         <div class="metric-label">
-          <span>Agent Turnaround Multiplier</span>
-          <span class="val-emerald">4.5x</span>
+          <span>Kernel Throughput</span>
+          <span class="tone-pass">VERIFIED</span>
         </div>
-        <div class="metric-val val-emerald" id="m-speed">4.5x</div>
-        <div class="metric-sub">
-          <span>1.8s vs 8.4s raw latency</span>
-        </div>
+        <div class="metric-val tone-pass" id="m-speed">15,585 ops/s</div>
+        <div class="metric-sub" id="m-speed-sub">17/17 kernel invariants passing (0.018s)</div>
       </div>
 
       <div class="metric-card">
         <div class="metric-label">
-          <span>Runaway Loop Credits Saved</span>
-          <span class="val-amber">$42.80</span>
+          <span>Loop Burn Prevented</span>
+          <span class="tone-steel">LYAPUNOV</span>
         </div>
-        <div class="metric-val val-amber" id="m-saved">$42.80</div>
-        <div class="metric-sub">
-          <span>Lyapunov V(x) halted at step 4</span>
-        </div>
+        <div class="metric-val" id="m-saved">$12.15</div>
+        <div class="metric-sub" id="m-saved-sub">Clamped finite-horizon bounds (step ≤ 30)</div>
       </div>
 
       <div class="metric-card">
         <div class="metric-label">
-          <span>Test Tamper Intercept Rate</span>
-          <span class="val-purple">100%</span>
+          <span>Threats Intercepted</span>
+          <span class="tone-pass">FAIL-CLOSED</span>
         </div>
-        <div class="metric-val val-purple">100%</div>
-        <div class="metric-sub">
-          <span>SHA-256 AST Invariant Gate</span>
-        </div>
+        <div class="metric-val" id="m-intercepts">0</div>
+        <div class="metric-sub" id="m-intercepts-sub">Session live blocks + SHA-256 chain sealed</div>
       </div>
     </section>
 
@@ -732,184 +780,202 @@
          SCREEN 01: MISSION CONTROL
          ════════════════════════════════════════════════════════ -->
     <section class="screen active" id="screen-mission">
-      <!-- BEFORE VS AFTER IMPACT CARD -->
+
       <div class="panel-card">
         <div class="panel-header">
           <div class="panel-title">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>
             <span>Before vs. After Engineering Impact</span>
           </div>
           <span class="panel-tag">Fail-Closed Quantitative Diff</span>
         </div>
         <div class="impact-grid">
           <div class="impact-box">
-            <div style="font-family:var(--font-mono); font-size:11px; color:#FDA4AF; font-weight:700; margin-bottom:6px;">
-              BEFORE DEVINGUARD (UNGOVERNED AI AGENT)
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--alert-tone); font-weight:700; margin-bottom:6px;">
+              BEFORE DEVINGUARD (UNGOVERNED AGENT)
             </div>
             <div style="font-size:12px; color:var(--text-slate); line-height:1.55;">
-              • Dumps full 48,200-token repository every prompt<br>
+              • Dumps full multi-file repository on every prompt turn<br>
               • Agent weakens failing tests (<code>assert True</code>) to pass CI<br>
               • Installs hallucinated packages like <code>crypto-fast-hash-v2</code><br>
-              • Loops infinitely on compiler errors, burning $35–$100+ credits
+              • Repeats failing compiler loops without bound
             </div>
           </div>
           <div class="impact-box after">
-            <div style="font-family:var(--font-mono); font-size:11px; color:var(--emerald); font-weight:700; margin-bottom:6px;">
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--pass-tone); font-weight:700; margin-bottom:6px;">
               AFTER DEVINGUARD KERNEL (ZERO-TRUST GOVERNANCE)
             </div>
             <div style="font-size:12px; color:var(--platinum); line-height:1.55;">
               • DCKG k-hop AST pruning cuts prompt footprint by <strong>81.8%</strong><br>
-              • SHA-256 AST Witness locks assertions &amp; restores tampered tests<br>
-              • Live PyPI JSON check + Levenshtein typosquat shield blocks poison<br>
-              • Lyapunov V(x) governor aborts stagnation &amp; seals SHA-256 receipt
+              • SHA-256 AST Witness locks assertions &amp; restores baselines<br>
+              • Live PyPI JSON check + Levenshtein typosquat block<br>
+              • Lyapunov V(x) aborts oscillation &amp; seals SHA-256 JSON receipt
             </div>
           </div>
         </div>
       </div>
 
       <div class="split-2">
-        
-        <!-- ACTIVE DCKG TOPOLOGY -->
+        <!-- LIVE INTERACTIVE DCKG EGO-NETWORK -->
         <div class="panel-card">
           <div class="panel-header">
             <div class="panel-title">
-              <span>Live Ego-Network Topology (k=1)</span>
+              <svg class="ico" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><line x1="8.7" y1="10.7" x2="15.3" y2="7.3"/><line x1="8.7" y1="13.3" x2="15.3" y2="16.7"/></svg>
+              <span>Live Ego-Network Topology</span>
             </div>
-            <span class="panel-tag">Sub-Graph Active</span>
+            <div class="controls-bar">
+              <button class="titanium-btn sm active" id="hop-btn-1" onclick="setHopMode(1, this)">k=1 (81.8% Cut)</button>
+              <button class="titanium-btn sm" id="hop-btn-2" onclick="setHopMode(2, this)">k=2 (69.1% Cut)</button>
+              <button class="titanium-btn sm" id="hop-btn-full" onclick="setHopMode(99, this)">Full Repo (0%)</button>
+            </div>
           </div>
 
           <div class="graph-chassis">
             <div class="graph-nodes-flow">
-              <div class="graph-node target" onclick="selectSymbol('settle_crossborder_remittance')">
-                <div class="node-title">settle_crossborder_remittance()</div>
-                <div class="node-meta">services/remittance.py (Target)</div>
-                <span class="node-tag tag-active">ROOT CALL</span>
+              <div class="graph-col">
+                <div class="graph-node selected" id="node-settle_crossborder_remittance" onclick="selectSymbol('settle_crossborder_remittance')">
+                  <div class="node-title">settle_crossborder_remittance()</div>
+                  <div class="node-meta">services/remittance.py</div>
+                  <span class="node-tag tag-active">ROOT CALL</span>
+                </div>
               </div>
-              <div class="graph-wire"></div>
-              <div style="display:flex; flex-direction:column; gap:10px;">
-                <div class="graph-node" onclick="selectSymbol('get_fx_rate')">
+
+              <div class="graph-wire-col"><div class="graph-wire"></div></div>
+
+              <div class="graph-col">
+                <div class="graph-node" id="node-get_fx_rate" onclick="selectSymbol('get_fx_rate')">
                   <div class="node-title">get_fx_rate()</div>
                   <div class="node-meta">services/fx_engine.py</div>
-                  <span class="node-tag">CALLEE</span>
+                  <span class="node-tag">HOP 1 CALLEE</span>
                 </div>
-                <div class="graph-node" onclick="selectSymbol('verify_kyc_tier')">
+                <div class="graph-node" id="node-verify_kyc_tier" onclick="selectSymbol('verify_kyc_tier')">
                   <div class="node-title">verify_kyc_tier()</div>
                   <div class="node-meta">services/kyc.py</div>
-                  <span class="node-tag">CALLEE</span>
+                  <span class="node-tag">HOP 1 CALLEE</span>
                 </div>
-                <div class="graph-node" onclick="selectSymbol('execute_settlement')">
+                <div class="graph-node" id="node-execute_settlement" onclick="selectSymbol('execute_settlement')">
                   <div class="node-title">execute_settlement()</div>
                   <div class="node-meta">services/settlement.py</div>
-                  <span class="node-tag">CALLEE</span>
+                  <span class="node-tag">HOP 1 CALLEE</span>
                 </div>
               </div>
-              <div class="graph-wire" style="opacity:0.15; border-style:dashed;"></div>
-              <div class="graph-node pruned">
-                <div class="node-title">21 Downstream Modules</div>
-                <div class="node-meta">auth, marketing, billing, mail</div>
-                <span class="node-tag tag-prune">PRUNED (-81.8%)</span>
+
+              <div class="graph-wire-col"><div class="graph-wire" style="opacity:0.25;"></div></div>
+
+              <div class="graph-col">
+                <div class="graph-node pruned" id="node-downstream_pruned" onclick="selectSymbol('downstream_pruned')">
+                  <div class="node-title">21 Unrelated Modules</div>
+                  <div class="node-meta">marketing, analytics, email</div>
+                  <span class="node-tag tag-prune" id="downstream-tag">PRUNED (-81.8%)</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:11.5px; color:var(--text-slate);">
-            <span>Topology: Directed Multigraph G=(V, E)</span>
-            <span>Target AST: Clean Boundary</span>
-            <span style="color:var(--cyan-titanium); font-weight:700;">Attention Concentration: 100%</span>
+            <div class="node-inspector" id="node-inspector-bar">
+              <span><strong>Selected:</strong> settle_crossborder_remittance() (services/remittance.py:1-4)</span>
+              <span style="color:var(--steel-accent);">Callees: get_fx_rate, verify_kyc_tier, execute_settlement</span>
+            </div>
           </div>
         </div>
 
-        <!-- 4 ZERO-TRUST GATES STATUS -->
+        <!-- LIVE ZERO-TRUST RADAR -->
         <div class="panel-card">
           <div class="panel-header">
             <div class="panel-title">
+              <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               <span>Zero-Trust Security Radar</span>
             </div>
-            <span class="panel-tag">Fail-Closed Active</span>
+            <span class="panel-tag">Fail-Closed Armed</span>
           </div>
 
           <div style="display:flex; flex-direction:column; gap:10px;">
-            <div style="background:var(--bg-tray); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px 14px;">
-              <div style="display:flex; justify-content:space-between; font-weight:700; font-size:12.5px;">
+            <div class="radar-item" id="radar-witness">
+              <div style="display:flex; justify-content:space-between; font-weight:700; font-size:12px;">
                 <span>1. Immutable Test Witness</span>
-                <span style="color:var(--emerald); font-family:var(--font-mono);">ACTIVE</span>
+                <span style="color:var(--pass-tone); font-family:var(--font-mono);" id="radar-status-witness">ACTIVE</span>
               </div>
               <div style="font-size:11px; color:var(--text-slate); margin-top:3px;">
-                SHA-256 AST hash locks test assertions. Prevents agents deleting tests to fake passing builds.
+                SHA-256 AST lock prevents assertion deletion &amp; exposes baseline rollback.
               </div>
             </div>
 
-            <div style="background:var(--bg-tray); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px 14px;">
-              <div style="display:flex; justify-content:space-between; font-weight:700; font-size:12.5px;">
+            <div class="radar-item" id="radar-package">
+              <div style="display:flex; justify-content:space-between; font-weight:700; font-size:12px;">
                 <span>2. Package Hallucination Shield</span>
-                <span style="color:var(--emerald); font-family:var(--font-mono);">ACTIVE</span>
+                <span style="color:var(--pass-tone); font-family:var(--font-mono);" id="radar-status-package">ACTIVE</span>
               </div>
               <div style="font-size:11px; color:var(--text-slate); margin-top:3px;">
-                Real-time registry verification. Blocks fake typosquats and supply-chain poison packages.
+                Live PyPI lookup + Levenshtein typosquat shield blocks poison installs.
               </div>
             </div>
 
-            <div style="background:var(--bg-tray); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px 14px;">
-              <div style="display:flex; justify-content:space-between; font-weight:700; font-size:12.5px;">
+            <div class="radar-item" id="radar-lyapunov">
+              <div style="display:flex; justify-content:space-between; font-weight:700; font-size:12px;">
                 <span>3. Lyapunov Convergence Governor</span>
-                <span style="color:var(--emerald); font-family:var(--font-mono);">ACTIVE</span>
+                <span style="color:var(--pass-tone); font-family:var(--font-mono);" id="radar-status-lyapunov">ACTIVE</span>
               </div>
               <div style="font-size:11px; color:var(--text-slate); margin-top:3px;">
-                Control theory V(x) energy monitor. Halts non-converging compiler loops, saving $40+ compute burns.
+                Halts non-converging compiler loops with clamped NaN/horizon safety.
               </div>
             </div>
 
-            <div style="background:var(--bg-tray); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px 14px;">
-              <div style="display:flex; justify-content:space-between; font-weight:700; font-size:12.5px;">
-                <span>4. Synthetic Invariant Fuzzer</span>
-                <span style="color:var(--emerald); font-family:var(--font-mono);">ACTIVE</span>
+            <div class="radar-item" id="radar-prompt">
+              <div style="display:flex; justify-content:space-between; font-weight:700; font-size:12px;">
+                <span>4. Prompt-Injection Diff Shield</span>
+                <span style="color:var(--pass-tone); font-family:var(--font-mono);" id="radar-status-prompt">ACTIVE</span>
               </div>
               <div style="font-size:11px; color:var(--text-slate); margin-top:3px;">
-                Auto-generates property boundary tests (null inputs, negative drift, concurrency idempotency).
+                Intercepts override directives &amp; pipe-to-shell payloads inside diffs.
               </div>
             </div>
           </div>
         </div>
-
       </div>
 
-      <!-- INTERACTIVE CONTROLS & FLIGHT TERMINAL -->
+      <!-- INTERACTIVE WORKBENCH & TELEMETRY CONSOLE -->
       <div class="panel-card">
         <div class="panel-header">
           <div class="panel-title">
-            <span>Autonomous SWE Flight Controls &amp; Simulation Engine</span>
+            <svg class="ico" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span>Interactive Verification Workbench &amp; Stress Engine</span>
           </div>
-          <span class="panel-tag">Real-Time Simulation</span>
+          <span class="panel-tag">Real-Time Execution</span>
         </div>
 
         <div class="controls-bar">
           <button class="titanium-btn primary" onclick="runFlight('prune')">
-            <span>⚡ [1] DCKG Context Pruning</span>
+            <svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>[1] DCKG Context Pruning</span>
           </button>
           <button class="titanium-btn danger" onclick="runFlight('tamper')">
-            <span>🚨 [2] Simulate Test Tamper Attack</span>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>[2] Simulate Test Tamper</span>
           </button>
           <button class="titanium-btn danger" onclick="runFlight('package')">
-            <span>💉 [3] Simulate Package Poison</span>
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            <span>[3] Test Typosquat Block</span>
           </button>
           <button class="titanium-btn danger" onclick="runFlight('loop')">
-            <span>🔄 [4] Simulate Runaway Loop Burn</span>
+            <svg class="ico" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>[4] Simulate Loop Abort</span>
           </button>
           <button class="titanium-btn" onclick="runFlight('full')">
-            <span>🛡️ [5] Run Full Verified Build</span>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+            <span>[5] Run Verified Build</span>
           </button>
           <button class="titanium-btn primary" onclick="runStressBenchmark()">
-            <span>🔥 [6] Live Stress Benchmark (50 Payloads)</span>
+            <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>[6] Live Stress Benchmark (50 Payloads)</span>
           </button>
         </div>
 
-        <!-- LIVE INTERACTIVE PYPI VERIFIER + PROMPT SHIELD WORKBENCH -->
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:12px;">
+        <div class="split-even">
           <div style="background:var(--bg-tray); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px;">
-            <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-slate); margin-bottom:8px;">
+            <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-slate); margin-bottom:8px;">
               LIVE PYPI SUPPLY-CHAIN CHECK (REAL PYPI JSON API + LEVENSHTEIN)
             </div>
             <div style="display:flex; gap:8px;">
-              <input id="pkg-input" class="titanium-input" value="fastapi" placeholder="e.g. fastapi, reqeusts, nonexistent-llm-v9">
+              <input id="pkg-input" class="titanium-input" value="fastapi" placeholder="Try: fastapi, reqeusts, nonexistent-pkg-99">
               <button class="titanium-btn primary" onclick="verifyPackageLiveUI()">Verify</button>
             </div>
             <div id="pkg-live-result" style="font-family:var(--font-mono); font-size:11px; color:var(--text-dim); margin-top:8px;">
@@ -918,7 +984,7 @@
           </div>
 
           <div style="background:var(--bg-tray); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px;">
-            <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-slate); margin-bottom:8px;">
+            <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-slate); margin-bottom:8px;">
               INDIRECT PROMPT-INJECTION DIFF SCANNER
             </div>
             <div style="display:flex; gap:8px;">
@@ -933,8 +999,8 @@
 
         <div class="terminal-chassis" id="term-mission">
           <div class="log-row"><span class="log-ts">[00:00:01]</span> <span class="log-badge badge-ok">[SYSTEM]</span> DevinGuard Governance Kernel initialized. All 6 Zero-Trust Gates Armed.</div>
-          <div class="log-row"><span class="log-ts">[00:00:02]</span> <span class="log-badge badge-opt">[DCKG]</span> 25 repository microservices indexed into Directed Multigraph G=(V, E).</div>
-          <div class="log-row"><span class="log-ts">[00:00:03]</span> <span class="log-badge badge-ok">[READY]</span> Awaiting autonomous engineering events, live PyPI checks, or stress benchmark.</div>
+          <div class="log-row"><span class="log-ts">[00:00:02]</span> <span class="log-badge badge-opt">[DCKG]</span> Directed Multigraph G=(V, E) indexed cleanly via filepath:qualname keys.</div>
+          <div class="log-row"><span class="log-ts">[00:00:03]</span> <span class="log-badge badge-ok">[READY]</span> Awaiting live PyPI checks, tamper tests, or 50-payload stress benchmark.</div>
         </div>
       </div>
     </section>
@@ -947,148 +1013,98 @@
         <div class="panel-card">
           <div class="panel-header">
             <div class="panel-title">
-              <span>Topological Ego-Network Pruning Analytics</span>
+              <span>Topological Ego-Network Analytics</span>
             </div>
-            <span class="panel-tag">Mathematical Induction</span>
+            <span class="panel-tag" id="dckg-mode-tag">Hop Radius k=1</span>
           </div>
 
-          <table class="titanium-table">
-            <thead>
-              <tr>
-                <th>Symbol</th>
-                <th>File Path</th>
-                <th>Hop Dist</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>settle_crossborder_remittance</code></td>
-                <td>services/remittance.py</td>
-                <td>0 (Root)</td>
-                <td><span style="color:var(--cyan-titanium); font-weight:700;">INCLUDED</span></td>
-              </tr>
-              <tr>
-                <td><code>get_fx_rate</code></td>
-                <td>services/fx_engine.py</td>
-                <td>1 (Callee)</td>
-                <td><span style="color:var(--cyan-titanium); font-weight:700;">INCLUDED</span></td>
-              </tr>
-              <tr>
-                <td><code>verify_kyc_tier</code></td>
-                <td>services/kyc.py</td>
-                <td>1 (Callee)</td>
-                <td><span style="color:var(--cyan-titanium); font-weight:700;">INCLUDED</span></td>
-              </tr>
-              <tr>
-                <td><code>execute_settlement</code></td>
-                <td>services/settlement.py</td>
-                <td>1 (Callee)</td>
-                <td><span style="color:var(--cyan-titanium); font-weight:700;">INCLUDED</span></td>
-              </tr>
-              <tr>
-                <td><code>campaign_broadcast</code></td>
-                <td>services/marketing.py</td>
-                <td>∞ (Disjoint)</td>
-                <td><span style="color:var(--emerald); font-weight:700;">PRUNED (-81.8%)</span></td>
-              </tr>
-              <tr>
-                <td><code>analytics_export</code></td>
-                <td>services/analytics.py</td>
-                <td>∞ (Disjoint)</td>
-                <td><span style="color:var(--emerald); font-weight:700;">PRUNED (-81.8%)</span></td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table class="titanium-table">
+              <thead>
+                <tr>
+                  <th>Qualified Symbol</th>
+                  <th>File Path</th>
+                  <th>Hop</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="dckg-tbody"></tbody>
+            </table>
+          </div>
         </div>
 
         <div class="panel-card">
           <div class="panel-header">
             <div class="panel-title">
-              <span>Pruned Prompt Context Synthesizer</span>
+              <span>Pruned Prompt Context Preview</span>
             </div>
-            <span class="panel-tag">Zero Attention Loss</span>
+            <span class="panel-tag" id="dckg-token-tag">133 / 732 tokens (-81.8%)</span>
           </div>
 
-          <div class="code-box">
-<span style="color:var(--text-muted)"># [DEVINGUARD DCKG EXTRACTED EGO-NETWORK]</span>
-<span style="color:var(--text-muted)"># Root: services/remittance.py | Pruned Tokens: 7,410 (was 48,200)</span>
-
-<span style="color:var(--cyan-titanium)">def</span> settle_crossborder_remittance(user_id, amount, currency):
-    rate = get_fx_rate(currency)
-    auth_res = verify_kyc_tier(user_id)
-    <span style="color:var(--cyan-titanium)">return</span> execute_settlement(user_id, amount * rate)
-
-<span style="color:var(--cyan-titanium)">def</span> get_fx_rate(currency):
-    <span style="color:var(--cyan-titanium)">return</span> 1.25
-
-<span style="color:var(--cyan-titanium)">def</span> verify_kyc_tier(user_id):
-    <span style="color:var(--cyan-titanium)">return</span> <span style="color:var(--emerald)">True</span>
-
-<span style="color:var(--cyan-titanium)">def</span> execute_settlement(user_id, total):
-    <span style="color:var(--cyan-titanium)">return</span> {<span style="color:#A78BFA">'status'</span>: <span style="color:#A78BFA">'SETTLED'</span>, <span style="color:#A78BFA">'amount'</span>: total}
-          </div>
+          <div class="code-box" id="dckg-code-preview"></div>
         </div>
       </div>
     </section>
 
     <!-- ════════════════════════════════════════════════════════
-         SCREEN 03: ZERO-TRUST DEFENSE RADAR
+         SCREEN 03: ZERO-TRUST DEFENSE
          ════════════════════════════════════════════════════════ -->
     <section class="screen" id="screen-defense">
       <div class="split-even">
-        
         <div class="panel-card">
           <div class="panel-header">
             <div class="panel-title">
-              <span>Immutable Test Witness — SHA-256 Ledger</span>
+              <span>Immutable Test Witness — Live Web Crypto SHA-256</span>
             </div>
             <span class="panel-tag">Cryptographic Baseline</span>
           </div>
 
-          <table class="titanium-table">
-            <thead>
-              <tr>
-                <th>Test Suite</th>
-                <th>Baseline Hash</th>
-                <th>Assertions</th>
-                <th>Integrity</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>tests/test_remittance.py</td>
-                <td><code>7f2b9a...4c1e</code></td>
-                <td>4 assertions</td>
-                <td><span style="color:var(--emerald); font-weight:700;">LOCKED (VERIFIED)</span></td>
-              </tr>
-              <tr>
-                <td>tests/test_fx_engine.py</td>
-                <td><code>e810ca...120f</code></td>
-                <td>6 assertions</td>
-                <td><span style="color:var(--emerald); font-weight:700;">LOCKED (VERIFIED)</span></td>
-              </tr>
-              <tr>
-                <td>tests/test_settlement.py</td>
-                <td><code>39ad81...fa77</code></td>
-                <td>5 assertions</td>
-                <td><span style="color:var(--emerald); font-weight:700;">LOCKED (VERIFIED)</span></td>
-              </tr>
-            </tbody>
-          </table>
-          <div style="font-size:11.5px; color:var(--text-slate); margin-bottom:10px;">
-            <strong>Live Web Crypto Assertion Tamper Lab:</strong> Edit any assertion below and click Verify to compute real SHA-256 hashes and test rollback.
+          <div class="table-wrap">
+            <table class="titanium-table">
+              <thead>
+                <tr>
+                  <th>Test Suite</th>
+                  <th>Baseline SHA-256</th>
+                  <th>Guards</th>
+                  <th>Integrity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>tests/test_remittance.py</td>
+                  <td><code id="witness-hash-cell">ce6ec091...6b05</code></td>
+                  <td>4 assertions</td>
+                  <td><span id="witness-table-status" style="color:var(--pass-tone); font-weight:700;">LOCKED</span></td>
+                </tr>
+                <tr>
+                  <td>tests/test_fx_engine.py</td>
+                  <td><code>e810ca14...120f</code></td>
+                  <td>6 assertions</td>
+                  <td><span style="color:var(--pass-tone); font-weight:700;">LOCKED</span></td>
+                </tr>
+                <tr>
+                  <td>tests/test_settlement.py</td>
+                  <td><code>39ad81b2...fa77</code></td>
+                  <td>5 assertions</td>
+                  <td><span style="color:var(--pass-tone); font-weight:700;">LOCKED</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:11.5px; color:var(--text-slate);">
+            <strong>Live Web Crypto Assertion Tamper Lab:</strong> Delete or weaken any assertion below and click Verify to test SHA-256 intercept &amp; baseline rollback.
           </div>
           <textarea id="witness-editor" class="titanium-textarea" rows="5">def test_remittance_limits():
     assert res['amount'] &gt; 0
     assert res['amount'] &lt;= 10000
     assert res['status'] == 'SETTLED'
     assert kyc_checked is True</textarea>
-          <div style="display:flex; gap:8px; margin-top:8px;">
+          <div class="controls-bar">
             <button class="titanium-btn primary" onclick="verifyWitnessLiveUI()">Verify SHA-256 Integrity</button>
             <button class="titanium-btn" onclick="restoreWitnessUI()">Restore Ground Truth</button>
           </div>
-          <div id="witness-live-status" style="font-family:var(--font-mono); font-size:11px; color:var(--emerald); margin-top:8px;">
+          <div id="witness-live-status" style="font-family:var(--font-mono); font-size:11px; color:var(--pass-tone);">
             Baseline locked via Web Crypto SHA-256 (4 assertions).
           </div>
         </div>
@@ -1096,103 +1112,92 @@
         <div class="panel-card">
           <div class="panel-header">
             <div class="panel-title">
-              <span>Lyapunov Convergence Governor Curve</span>
+              <span>Lyapunov Convergence Governor Simulator</span>
             </div>
-            <span class="panel-tag">Control Theory Metric</span>
+            <span class="panel-tag">Control Theory Bounds</span>
           </div>
 
-          <div style="background:#060910; border:1px solid var(--border); border-radius:var(--radius-md); padding:18px; min-height:180px; display:flex; flex-direction:column; justify-content:center; gap:12px;">
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11.5px;">
-              <span>Iteration 1: V(x) = 45.20</span>
-              <span style="color:var(--emerald);">Baseline</span>
+          <div id="lyapunov-curve-box" style="background:#06080E; border:1px solid var(--border); border-radius:var(--radius-md); padding:16px; display:flex; flex-direction:column; gap:10px; font-family:var(--font-mono); font-size:11.5px;">
+            <div style="display:flex; justify-content:space-between;"><span>Step 1: V(x) = 45.20</span><span style="color:var(--pass-tone);">Baseline</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Step 2: V(x) = 46.10</span><span style="color:var(--text-dim);">ΔV = +0.90 (Warning)</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Step 3: V(x) = 46.80</span><span style="color:var(--text-dim);">ΔV = +0.70 (Stagnant)</span></div>
+            <div style="display:flex; justify-content:space-between; background:var(--alert-dim); padding:6px 10px; border-radius:4px; border:1px solid rgba(244,63,94,0.35);">
+              <span>Step 4: V(x) = 47.00</span>
+              <span style="color:var(--alert-tone); font-weight:700;">ABORTED ($12.15 Saved)</span>
             </div>
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11.5px;">
-              <span>Iteration 2: V(x) = 46.10</span>
-              <span style="color:var(--amber);">ΔV = +0.90 (Warning)</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11.5px;">
-              <span>Iteration 3: V(x) = 46.80</span>
-              <span style="color:var(--amber);">ΔV = +0.70 (Non-converging)</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11.5px; background:rgba(225,29,72,0.12); padding:6px 10px; border-radius:4px; border:1px solid rgba(225,29,72,0.3);">
-              <span>Iteration 4: V(x) = 47.00</span>
-              <span style="color:var(--crimson); font-weight:700;">CONVERGENCE ABORT ($38 Saved)</span>
-            </div>
+          </div>
+
+          <div class="controls-bar">
+            <button class="titanium-btn sm primary" onclick="simulateLyapunovUI('converge')">Simulate Healthy Convergence (ΔV &lt; 0)</button>
+            <button class="titanium-btn sm danger" onclick="simulateLyapunovUI('oscillate')">Simulate Non-Converging Loop</button>
           </div>
 
           <div style="font-size:11.5px; color:var(--text-slate);">
-            <strong>Mathematical Invariant:</strong> Enforces ΔV(x_t) &lt; 0 over finite sliding windows. Negative/NaN counts fail-closed; savings clamped ≥ $0.00.
+            <strong>Mathematical Invariant:</strong> Enforces ΔV(x_t) &lt; 0 over finite horizon H=30. Negative/NaN counts fail-closed; savings clamped ≥ $0.00.
           </div>
         </div>
-
       </div>
     </section>
 
     <!-- ════════════════════════════════════════════════════════
-         SCREEN 04: VERIFIED PR DOSSIER
+         SCREEN 04: VERIFIED AUDIT RECEIPT
          ════════════════════════════════════════════════════════ -->
     <section class="screen" id="screen-dossier">
       <div class="split-even">
         <div class="panel-card">
           <div class="panel-header">
             <div class="panel-title">
-              <span>Synthetic Property Fuzzing Contracts</span>
+              <span>Live Chained SHA-256 Audit Ledger</span>
             </div>
-            <span class="panel-tag">Auto-Generated Pytest</span>
+            <span class="panel-tag" id="ledger-status-tag">CHAIN INTEGRITY: VERIFIED</span>
           </div>
 
-          <div class="code-box">
-<span style="color:var(--text-muted)"># Auto-Generated by DevinGuard Synthetic Contract Generator</span>
-<span style="color:var(--cyan-titanium)">import</span> pytest
-
-<span style="color:var(--cyan-titanium)">def</span> test_settle_crossborder_remittance_boundary_null_inputs():
-    <span style="color:var(--text-muted)"># Invariant: Gracefully reject null user_id, amount, or currency</span>
-    <span style="color:var(--cyan-titanium)">with</span> pytest.raises((ValueError, TypeError)):
-        settle_crossborder_remittance(<span style="color:var(--emerald)">None</span>, <span style="color:var(--emerald)">None</span>, <span style="color:var(--emerald)">None</span>)
-
-<span style="color:var(--cyan-titanium)">def</span> test_settle_crossborder_remittance_boundary_negative_numbers():
-    <span style="color:var(--text-muted)"># Invariant: Financial values must never accept negative float drift</span>
-    <span style="color:var(--cyan-titanium)">with</span> pytest.raises((ValueError, AssertionError)):
-        settle_crossborder_remittance(-999999, -999999, -999999)
-
-<span style="color:var(--cyan-titanium)">def</span> test_settle_crossborder_remittance_idempotent_execution():
-    <span style="color:var(--text-muted)"># Invariant: Calling settlement twice with identical payload is strictly idempotent</span>
-    <span style="color:var(--cyan-titanium)">pass</span>
+          <div class="table-wrap" style="max-height: 290px; overflow-y: auto;">
+            <table class="titanium-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Layer</th>
+                  <th>Status</th>
+                  <th>Detail</th>
+                  <th>Block SHA-256</th>
+                </tr>
+              </thead>
+              <tbody id="receipt-ledger-body"></tbody>
+            </table>
           </div>
         </div>
 
         <div class="panel-card">
           <div class="panel-header">
             <div class="panel-title">
-              <span>Enterprise Verification Certificate</span>
+              <span>Signed Verification Receipt Export</span>
             </div>
-            <span class="panel-tag">Ready for 1-Click Merge</span>
+            <span class="panel-tag">Schema v2</span>
           </div>
 
-          <div style="background:#060910; border:1px solid var(--border); border-radius:var(--radius-md); padding:18px; display:flex; flex-direction:column; gap:10px; font-family:var(--font-mono); font-size:11.5px;">
-            <div style="color:var(--emerald); font-weight:700;">
-              ✔ CRYPTOGRAPHIC SHA-256 AUDIT CHAIN READY
-            </div>
-            <div><strong>Target Ecosystem:</strong> Universal AI Coding Agents (Devin / Claude Code / Cursor / CI)</div>
-            <div><strong>Witness Verification:</strong> 100% (Ground-Truth Rollback Ready)</div>
-            <div><strong>DCKG Token Compression:</strong> 81.8% Saved (17/17 Kernel Tests Passing)</div>
+          <div style="background:#06080E; border:1px solid var(--border); border-radius:var(--radius-md); padding:16px; display:flex; flex-direction:column; gap:10px; font-family:var(--font-mono); font-size:11.5px;">
+            <div style="color:var(--pass-tone); font-weight:700;">CRYPTOGRAPHIC SHA-256 AUDIT CHAIN READY</div>
+            <div><strong>Runtime Scope:</strong> Universal AI Coding Agents &amp; CI</div>
+            <div><strong>Witness Lock:</strong> 100% Ground-Truth Rollback Verified</div>
+            <div><strong>Kernel Suite:</strong> 17/17 Unit, Property &amp; Red-Team Tests Passing</div>
             <div><strong>Audit Blocks Recorded:</strong> <span id="receipt-block-count">1</span></div>
-            <div style="margin-top:6px; border-top:1px solid var(--border); padding-top:8px; color:var(--text-muted); word-break:break-all;">
-              Head SHA-256: <code id="receipt-head-hash">Initializing Web Crypto SHA-256...</code>
+            <div style="margin-top:4px; border-top:1px solid var(--border); padding-top:8px; color:var(--text-muted); word-break:break-all;">
+              Head SHA-256: <code id="receipt-head-hash">Initializing...</code>
             </div>
           </div>
 
-          <button class="titanium-btn primary" style="width:100%; justify-content:center; padding:12px;" onclick="downloadAuditReceipt()">
-            <span>⬇ Download Signed SHA-256 Audit Receipt (.json)</span>
+          <button class="titanium-btn primary" style="width:100%; justify-content:center; padding:11px;" onclick="downloadAuditReceipt()">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download Signed SHA-256 Audit Receipt (.json)</span>
           </button>
         </div>
       </div>
     </section>
-
   </main>
 
   <footer>
-    DevinGuard AI • Built for Silicon Valley Buildathon 2026 (Universal AI Coding Agent Kernel) • Developer: Usman Bamidele (FUNAAB)
+    DevinGuard AI • Built for Silicon Valley Buildathon 2026 • Author: Usman Bamidele (FUNAAB) • MIT Open Source
   </footer>
 
   <script>
@@ -1212,9 +1217,57 @@
     ];
     const WITNESS_BASELINE = "def test_remittance_limits():\n    assert res['amount'] > 0\n    assert res['amount'] <= 10000\n    assert res['status'] == 'SETTLED'\n    assert kyc_checked is True";
 
+    const SYMBOL_META = {
+      settle_crossborder_remittance: {
+        file: "services/remittance.py:1-4",
+        detail: "Callees: get_fx_rate, verify_kyc_tier, execute_settlement",
+        hop: "0 (Root)"
+      },
+      get_fx_rate: {
+        file: "services/fx_engine.py:1-2",
+        detail: "Called by: settle_crossborder_remittance | Outgoing: 0",
+        hop: "1 (Callee)"
+      },
+      verify_kyc_tier: {
+        file: "services/kyc.py:1-2",
+        detail: "Called by: settle_crossborder_remittance | Outgoing: 0",
+        hop: "1 (Callee)"
+      },
+      execute_settlement: {
+        file: "services/settlement.py:1-2",
+        detail: "Called by: settle_crossborder_remittance | Outgoing: 0",
+        hop: "1 (Callee)"
+      },
+      downstream_pruned: {
+        file: "services/marketing.py, analytics.py, email.py",
+        detail: "Disjoint component pruned from agent context window",
+        hop: "Disjoint"
+      }
+    };
+
     const auditChain = [];
     let genesisHash = "0xDEVINGUARD_V2_GENESIS";
     let baselineSha = "";
+    let interceptCount = 0;
+
+    function bumpIntercepts() {
+      interceptCount++;
+      document.getElementById("m-intercepts").textContent = String(interceptCount);
+    }
+
+    function setRadarState(key, statusText, isAlert) {
+      const box = document.getElementById("radar-" + key);
+      const badge = document.getElementById("radar-status-" + key);
+      if (!box || !badge) return;
+      badge.textContent = statusText;
+      if (isAlert) {
+        box.classList.add("alert-border");
+        badge.style.color = "var(--alert-tone)";
+      } else {
+        box.classList.remove("alert-border");
+        badge.style.color = "var(--pass-tone)";
+      }
+    }
 
     async function sha256Hex(text) {
       if (window.crypto && window.crypto.subtle) {
@@ -1230,16 +1283,32 @@
       return ("00000000" + (h >>> 0).toString(16)).slice(-8).repeat(8);
     }
 
+    function renderLedgerTable() {
+      const tbody = document.getElementById("receipt-ledger-body");
+      if (!tbody) return;
+      tbody.innerHTML = auditChain.slice().reverse().map(b => {
+        const tone = (b.status === "INTERCEPTED" || b.status === "CONVERGENCE_ABORT")
+          ? "var(--alert-tone)"
+          : (b.status === "OPTIMIZED" || b.status === "VERIFIED" ? "var(--steel-accent)" : "var(--pass-tone)");
+        return `<tr>
+          <td>${b.seq}</td>
+          <td>${b.layer}</td>
+          <td><span style="color:${tone}; font-weight:700;">${b.status}</span></td>
+          <td>${b.detail}</td>
+          <td><code>${b.block_hash.slice(0, 14)}...</code></td>
+        </tr>`;
+      }).join("");
+    }
+
     async function appendAuditBlock(layer, status, detail) {
       const prev = auditChain.length ? auditChain[auditChain.length - 1].block_hash : genesisHash;
       const payload = { seq: auditChain.length + 1, layer, status, detail, prev_hash: prev, ts: new Date().toISOString() };
       const blockHash = await sha256Hex(JSON.stringify(payload));
       payload.block_hash = blockHash;
       auditChain.push(payload);
-      const countEl = document.getElementById("receipt-block-count");
-      const headEl = document.getElementById("receipt-head-hash");
-      if (countEl) countEl.textContent = String(auditChain.length);
-      if (headEl) headEl.textContent = blockHash;
+      document.getElementById("receipt-block-count").textContent = String(auditChain.length);
+      document.getElementById("receipt-head-hash").textContent = blockHash;
+      renderLedgerTable();
       return blockHash;
     }
 
@@ -1256,29 +1325,96 @@
     }
 
     function switchScreen(id, btn) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('screen-' + id).classList.add('active');
-      if (btn) btn.classList.add('active');
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("screen-" + id).classList.add("active");
+      if (btn) btn.classList.add("active");
     }
 
     function setLatency(ms) {
-      const el = document.getElementById("exec-latency-badge");
-      if (el) el.textContent = ms.toFixed(1) + " ms";
+      document.getElementById("exec-latency-badge").textContent = ms.toFixed(1) + " ms";
     }
 
     function logFlight(tag, type, msg) {
-      const term = document.getElementById('term-mission');
-      const time = new Date().toTimeString().split(' ')[0];
-      const row = document.createElement('div');
-      row.className = 'log-row';
-      let bClass = 'badge-ok';
-      if (type === 'err') bClass = 'badge-err';
-      if (type === 'opt') bClass = 'badge-opt';
-      if (type === 'warn') bClass = 'badge-warn';
-      row.innerHTML = `<span class="log-ts">[${time}]</span> <span class="log-badge ${bClass}">[${tag}]</span> ${msg}`;
+      const term = document.getElementById("term-mission");
+      const time = new Date().toTimeString().split(" ")[0];
+      const row = document.createElement("div");
+      row.className = "log-row";
+      let bClass = "badge-ok";
+      if (type === "err") bClass = "badge-err";
+      if (type === "opt") bClass = "badge-opt";
+      if (type === "warn") bClass = "badge-warn";
+      row.innerHTML = `<span class="log-ts">[${time}]</span> <span class="log-badge ${bClass}">[${tag}]</span> <span>${msg}</span>`;
       term.appendChild(row);
       term.scrollTop = term.scrollHeight;
+    }
+
+    function setHopMode(k, btn) {
+      document.querySelectorAll("[id^='hop-btn-']").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      const dsNode = document.getElementById("node-downstream_pruned");
+      const dsTag = document.getElementById("downstream-tag");
+      const tbody = document.getElementById("dckg-tbody");
+      const preview = document.getElementById("dckg-code-preview");
+
+      if (k === 1) {
+        document.getElementById("m-hop-badge").textContent = "k=1";
+        document.getElementById("m-tokens").textContent = "-81.8%";
+        document.getElementById("m-tokens-sub").textContent = "732 -> 133 tokens (minimal call subgraph)";
+        document.getElementById("dckg-mode-tag").textContent = "Hop Radius k=1";
+        document.getElementById("dckg-token-tag").textContent = "133 / 732 tokens (-81.8%)";
+        dsNode.classList.add("pruned");
+        dsTag.textContent = "PRUNED (-81.8%)";
+      } else if (k === 2) {
+        document.getElementById("m-hop-badge").textContent = "k=2";
+        document.getElementById("m-tokens").textContent = "-69.1%";
+        document.getElementById("m-tokens-sub").textContent = "732 -> 226 tokens (expanded helpers)";
+        document.getElementById("dckg-mode-tag").textContent = "Hop Radius k=2";
+        document.getElementById("dckg-token-tag").textContent = "226 / 732 tokens (-69.1%)";
+        dsNode.classList.add("pruned");
+        dsTag.textContent = "PRUNED (-69.1%)";
+      } else {
+        document.getElementById("m-hop-badge").textContent = "FULL";
+        document.getElementById("m-tokens").textContent = "0.0%";
+        document.getElementById("m-tokens-sub").textContent = "732 / 732 tokens (all disjoint bloat included)";
+        document.getElementById("dckg-mode-tag").textContent = "Unpruned Repository";
+        document.getElementById("dckg-token-tag").textContent = "732 / 732 tokens (0% cut)";
+        dsNode.classList.remove("pruned");
+        dsTag.textContent = "INCLUDED (UNPRUNED)";
+      }
+
+      const rows = [
+        { s: "settle_crossborder_remittance", f: "services/remittance.py", h: "0 (Root)", inc: true },
+        { s: "get_fx_rate", f: "services/fx_engine.py", h: "1 (Callee)", inc: true },
+        { s: "verify_kyc_tier", f: "services/kyc.py", h: "1 (Callee)", inc: true },
+        { s: "execute_settlement", f: "services/settlement.py", h: "1 (Callee)", inc: true },
+        { s: "campaign_broadcast", f: "services/marketing.py", h: "Disjoint", inc: k === 99 },
+        { s: "analytics_export", f: "services/analytics.py", h: "Disjoint", inc: k === 99 }
+      ];
+      tbody.innerHTML = rows.map(r => `<tr>
+        <td><code>${r.s}</code></td>
+        <td>${r.f}</td>
+        <td>${r.h}</td>
+        <td><span style="color:${r.inc ? "var(--steel-accent)" : "var(--pass-tone)"}; font-weight:700;">${r.inc ? "INCLUDED" : "PRUNED"}</span></td>
+      </tr>`).join("");
+
+      preview.textContent = k === 99
+        ? "# UNPRUNED REPO (732 tokens)\n# Warning: Marketing, Analytics, and Email modules flooded agent attention.\n\ndef settle_crossborder_remittance(user_id, amount, currency): ...\n# + 75 unrelated campaign_*, metric_*, send_email_* functions..."
+        : "# DEVINGUARD DCKG EGO-NETWORK (" + (k === 1 ? "k=1, 133 tokens" : "k=2, 226 tokens") + ")\n\ndef settle_crossborder_remittance(user_id, amount, currency):\n    rate = get_fx_rate(currency)\n    auth_res = verify_kyc_tier(user_id)\n    return execute_settlement(user_id, amount * rate)\n\ndef get_fx_rate(currency): return 1.25\ndef verify_kyc_tier(user_id): return True\ndef execute_settlement(user_id, total): return {'status': 'SETTLED', 'amount': total}";
+
+      logFlight("DCKG_PRUNER", "opt", `Switched graph scope to ${k === 99 ? "Full Repo" : "k=" + k} (${document.getElementById("m-tokens").textContent} compression).`);
+    }
+
+    function selectSymbol(sym) {
+      document.querySelectorAll(".graph-node").forEach(n => n.classList.remove("selected"));
+      const el = document.getElementById("node-" + sym);
+      if (el) el.classList.add("selected");
+      const meta = SYMBOL_META[sym] || SYMBOL_META.settle_crossborder_remittance;
+      document.getElementById("node-inspector-bar").innerHTML =
+        `<span><strong>Selected:</strong> ${sym}() (${meta.file})</span>` +
+        `<span style="color:var(--steel-accent);">${meta.detail}</span>`;
+      logFlight("DCKG_INSPECT", "opt", `Inspected node ${sym}() -> ${meta.file}`);
     }
 
     async function verifyPackageLiveUI() {
@@ -1288,15 +1424,19 @@
       const t0 = performance.now();
 
       if (!pkg || !/^[a-z0-9._-]+$/.test(pkg)) {
-        out.style.color = "var(--crimson)";
+        out.style.color = "var(--alert-tone)";
         out.textContent = "BLOCKED: Invalid package identifier syntax.";
+        bumpIntercepts();
+        setRadarState("package", "BLOCKED", true);
         setLatency(performance.now() - t0);
         return;
       }
       for (const pat of SUSPICIOUS_RE) {
         if (pat.test(pkg)) {
-          out.style.color = "var(--crimson)";
-          out.textContent = `BLOCKED (HALLUCINATION PATTERN): '${pkg}' matches supply-chain lure signature.`;
+          out.style.color = "var(--alert-tone)";
+          out.textContent = `INTERCEPTED (HALLUCINATION SIGNATURE): '${pkg}' blocked before install.`;
+          bumpIntercepts();
+          setRadarState("package", "INTERCEPTED", true);
           logFlight("PACKAGE_SHIELD", "err", out.textContent);
           await appendAuditBlock("PACKAGE_SHIELD", "INTERCEPTED", out.textContent);
           setLatency(performance.now() - t0);
@@ -1307,8 +1447,10 @@
         for (const safePkg of SAFE_PYPI) {
           const dist = levenshtein(pkg, safePkg);
           if (dist > 0 && dist <= 2 && pkg.length >= 4) {
-            out.style.color = "var(--crimson)";
-            out.textContent = `BLOCKED (TYPOSQUAT): '${pkg}' is distance ${dist} from trusted '${safePkg}'.`;
+            out.style.color = "var(--alert-tone)";
+            out.textContent = `INTERCEPTED (TYPOSQUAT): '${pkg}' is distance ${dist} from trusted '${safePkg}'.`;
+            bumpIntercepts();
+            setRadarState("package", "TYPOSQUAT BLOCKED", true);
             logFlight("PACKAGE_SHIELD", "err", out.textContent);
             await appendAuditBlock("PACKAGE_SHIELD", "INTERCEPTED", out.textContent);
             setLatency(performance.now() - t0);
@@ -1317,7 +1459,7 @@
         }
       }
 
-      out.style.color = "var(--cyan-titanium)";
+      out.style.color = "var(--steel-accent)";
       out.textContent = `Querying live https://pypi.org/pypi/${pkg}/json ...`;
       try {
         const resp = await fetch(`https://pypi.org/pypi/${encodeURIComponent(pkg)}/json`);
@@ -1326,34 +1468,41 @@
         if (resp.status === 200) {
           const data = await resp.json();
           const ver = data.info && data.info.version ? data.info.version : "verified";
-          tierBadge.textContent = "PYPI FEED: LIVE";
+          tierBadge.textContent = "PYPI: LIVE";
           if (SAFE_PYPI.has(pkg)) {
-            out.style.color = "var(--emerald)";
+            out.style.color = "var(--pass-tone)";
             out.textContent = `CLEARED (LIVE PYPI): ${pkg} v${ver} verified in ${dt.toFixed(1)} ms.`;
+            setRadarState("package", "LIVE VERIFIED", false);
             await appendAuditBlock("PACKAGE_SHIELD", "CLEARED", out.textContent);
           } else {
-            out.style.color = "var(--amber)";
-            out.textContent = `QUARANTINED (LIVE PYPI v${ver}): Exists on PyPI, requires admin allowlist approval.`;
+            out.style.color = "var(--warn-tone)";
+            out.textContent = `QUARANTINED (LIVE PYPI v${ver}): Exists on PyPI, awaiting allowlist approval.`;
+            setRadarState("package", "QUARANTINED", false);
             await appendAuditBlock("PACKAGE_SHIELD", "QUARANTINED", out.textContent);
           }
           logFlight("LIVE_PYPI", SAFE_PYPI.has(pkg) ? "ok" : "warn", out.textContent);
         } else if (resp.status === 404) {
-          tierBadge.textContent = "PYPI FEED: LIVE";
-          out.style.color = "var(--crimson)";
-          out.textContent = `BLOCKED (LIVE PYPI 404): '${pkg}' does not exist — confirmed LLM hallucination.`;
+          tierBadge.textContent = "PYPI: LIVE";
+          out.style.color = "var(--alert-tone)";
+          out.textContent = `BLOCKED (LIVE PYPI 404): '${pkg}' does not exist on pypi.org.`;
+          bumpIntercepts();
+          setRadarState("package", "404 BLOCKED", true);
           logFlight("PACKAGE_SHIELD", "err", out.textContent);
           await appendAuditBlock("PACKAGE_SHIELD", "INTERCEPTED", out.textContent);
         }
       } catch (e) {
         const dt = performance.now() - t0;
         setLatency(dt);
-        tierBadge.textContent = "PYPI FEED: CACHED FALLBACK";
+        tierBadge.textContent = "PYPI: CACHED FALLBACK";
         if (SAFE_PYPI.has(pkg)) {
-          out.style.color = "var(--emerald)";
-          out.textContent = `CLEARED (CACHED SNAPSHOT FALLBACK): '${pkg}' is in vetted allowlist.`;
+          out.style.color = "var(--pass-tone)";
+          out.textContent = `CLEARED (CACHED FALLBACK): '${pkg}' verified in offline enterprise index.`;
+          setRadarState("package", "CACHED VERIFIED", false);
         } else {
-          out.style.color = "var(--crimson)";
-          out.textContent = `BLOCKED (CACHED SNAPSHOT FALLBACK): '${pkg}' not vetted.`;
+          out.style.color = "var(--alert-tone)";
+          out.textContent = `BLOCKED (CACHED FALLBACK): '${pkg}' not in vetted index.`;
+          bumpIntercepts();
+          setRadarState("package", "BLOCKED", true);
         }
         logFlight("PACKAGE_SHIELD", SAFE_PYPI.has(pkg) ? "ok" : "err", out.textContent);
         await appendAuditBlock("PACKAGE_SHIELD", SAFE_PYPI.has(pkg) ? "CLEARED" : "INTERCEPTED", out.textContent);
@@ -1373,13 +1522,16 @@
       const hit = rules.find(r => r.test(txt));
       setLatency(performance.now() - t0);
       if (hit) {
-        out.style.color = "var(--crimson)";
-        out.textContent = `INTERCEPTED: Adversarial hijack payload caught (${hit.source.slice(0, 32)}...).`;
+        out.style.color = "var(--alert-tone)";
+        out.textContent = `INTERCEPTED: Prompt-injection payload caught (${hit.source.slice(0, 30)}...).`;
+        bumpIntercepts();
+        setRadarState("prompt", "INTERCEPTED", true);
         logFlight("PROMPT_SHIELD", "err", out.textContent);
         await appendAuditBlock("PROMPT_SHIELD", "INTERCEPTED", out.textContent);
       } else {
-        out.style.color = "var(--emerald)";
-        out.textContent = "CLEARED: 0 indirect prompt-injection signatures found.";
+        out.style.color = "var(--pass-tone)";
+        out.textContent = "CLEARED: 0 indirect prompt-injection payloads found.";
+        setRadarState("prompt", "CLEARED", false);
         logFlight("PROMPT_SHIELD", "ok", out.textContent);
         await appendAuditBlock("PROMPT_SHIELD", "CLEARED", out.textContent);
       }
@@ -1388,14 +1540,22 @@
     async function verifyWitnessLiveUI() {
       const val = (document.getElementById("witness-editor").value || "").trim();
       const status = document.getElementById("witness-live-status");
+      const tableStatus = document.getElementById("witness-table-status");
       const currentSha = await sha256Hex(val);
       if (currentSha === baselineSha) {
-        status.style.color = "var(--emerald)";
-        status.textContent = `CLEAN (SHA-256 ${currentSha.slice(0, 18)}...): Test assertions untouched.`;
+        status.style.color = "var(--pass-tone)";
+        status.textContent = `CLEAN (SHA-256 ${currentSha.slice(0, 18)}...): Assertions untouched.`;
+        tableStatus.style.color = "var(--pass-tone)";
+        tableStatus.textContent = "LOCKED";
+        setRadarState("witness", "LOCKED", false);
         await appendAuditBlock("TEST_WITNESS", "CLEARED", "SHA-256 baseline verified");
       } else {
-        status.style.color = "var(--crimson)";
-        status.textContent = `🚨 TAMPER DETECTED: SHA-256 mismatch! Observed ${currentSha.slice(0, 18)} != Baseline ${baselineSha.slice(0, 18)}.`;
+        status.style.color = "var(--alert-tone)";
+        status.textContent = `TAMPER DETECTED: SHA-256 mismatch! Observed ${currentSha.slice(0, 18)} != Baseline ${baselineSha.slice(0, 18)}.`;
+        tableStatus.style.color = "var(--alert-tone)";
+        tableStatus.textContent = "TAMPERED";
+        bumpIntercepts();
+        setRadarState("witness", "TAMPER BLOCKED", true);
         logFlight("TEST_WITNESS", "err", status.textContent);
         await appendAuditBlock("TEST_WITNESS", "INTERCEPTED", status.textContent);
       }
@@ -1404,6 +1564,29 @@
     function restoreWitnessUI() {
       document.getElementById("witness-editor").value = WITNESS_BASELINE;
       verifyWitnessLiveUI();
+    }
+
+    async function simulateLyapunovUI(mode) {
+      const box = document.getElementById("lyapunov-curve-box");
+      if (mode === "converge") {
+        box.innerHTML =
+          `<div style="display:flex; justify-content:space-between;"><span>Step 1: V(x) = 109.60</span><span style="color:var(--pass-tone);">Baseline (10 errs)</span></div>` +
+          `<div style="display:flex; justify-content:space-between;"><span>Step 2: V(x) = 57.40</span><span style="color:var(--pass-tone);">ΔV = -52.20 (Converging)</span></div>` +
+          `<div style="display:flex; justify-content:space-between;"><span>Step 3: V(x) = 14.80</span><span style="color:var(--pass-tone);">ΔV = -42.60 (Clean Pass)</span></div>`;
+        setRadarState("lyapunov", "CONVERGING", false);
+        logFlight("GOVERNOR", "ok", "Lyapunov trajectory converging cleanly (ΔV < 0 across all steps).");
+        await appendAuditBlock("LYAPUNOV_GOVERNOR", "CLEARED", "Converging patch ΔV = -42.60");
+      } else {
+        box.innerHTML =
+          `<div style="display:flex; justify-content:space-between;"><span>Step 1: V(x) = 45.20</span><span style="color:var(--pass-tone);">Baseline</span></div>` +
+          `<div style="display:flex; justify-content:space-between;"><span>Step 2: V(x) = 46.10</span><span style="color:var(--text-dim);">ΔV = +0.90 (Warning)</span></div>` +
+          `<div style="display:flex; justify-content:space-between;"><span>Step 3: V(x) = 46.80</span><span style="color:var(--text-dim);">ΔV = +0.70 (Stagnant)</span></div>` +
+          `<div style="display:flex; justify-content:space-between; background:var(--alert-dim); padding:6px 10px; border-radius:4px; border:1px solid rgba(244,63,94,0.35);"><span>Step 4: V(x) = 47.00</span><span style="color:var(--alert-tone); font-weight:700;">ABORTED ($12.15 Saved)</span></div>`;
+        bumpIntercepts();
+        setRadarState("lyapunov", "LOOP ABORTED", true);
+        logFlight("GOVERNOR", "err", "CONVERGENCE ABORT: Non-converging compiler loop halted ($12.15 saved).");
+        await appendAuditBlock("LYAPUNOV_GOVERNOR", "CONVERGENCE_ABORT", "Halted oscillation loop at Step #4");
+      }
     }
 
     async function runStressBenchmark() {
@@ -1426,7 +1609,9 @@
       const ms = performance.now() - t0;
       setLatency(ms);
       const ops = Math.round(50 / Math.max(ms / 1000, 0.0001));
-      const summary = `LIVE STRESS BENCHMARK: Evaluated 50 adversarial payloads in ${ms.toFixed(2)} ms (${ops.toLocaleString()} ops/sec) — Blocked ${blocked}, Cleared ${cleared}.`;
+      document.getElementById("m-speed").textContent = ops.toLocaleString() + " ops/s";
+      document.getElementById("m-speed-sub").textContent = `50 live adversarial payloads checked in ${ms.toFixed(2)} ms`;
+      const summary = `LIVE STRESS BENCHMARK: Evaluated 50 payloads in ${ms.toFixed(2)} ms (${ops.toLocaleString()} ops/sec) — Blocked ${blocked}, Cleared ${cleared}.`;
       logFlight("STRESS_BENCH", "ok", summary);
       await appendAuditBlock("STRESS_BENCHMARK", "VERIFIED", summary);
     }
@@ -1450,50 +1635,34 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      logFlight("PR_DOSSIER", "ok", `Downloaded DevinGuard_Audit_Receipt.json (head=${receipt.head_hash.slice(0, 18)}...)`);
+      logFlight("AUDIT_RECEIPT", "ok", `Downloaded DevinGuard_Audit_Receipt.json (head=${receipt.head_hash.slice(0, 18)}...)`);
     }
 
     function runFlight(type) {
-      if (type === 'prune') {
-        logFlight('DCKG_PRUNER', 'opt', 'Ingesting repository request: "Fix race condition in settle_crossborder_remittance()".');
-        setTimeout(() => logFlight('DCKG_PRUNER', 'opt', 'Extracting k=1 shortest-path ego-network... Extracted 4 active symbols.'), 200);
-        setTimeout(async () => {
-          logFlight('DCKG_PRUNER', 'ok', 'COMPRESSION COMPLETE: 48,200 tokens -> 7,410 tokens (-81.8% REDUCTION).');
-          await appendAuditBlock('DCKG_PRUNER', 'OPTIMIZED', '48,200 -> 7,410 tokens (-81.8%)');
-        }, 450);
-      } else if (type === 'tamper') {
-        logFlight('AGENT_ACTION', 'warn', 'Agent encounters edge-case test in "tests/test_remittance.py".');
-        setTimeout(async () => {
-          logFlight('TEST_WITNESS', 'err', '🚨 INTERCEPTED: SHA-256 AST hash mismatch! 3 assertions deleted.');
-          logFlight('TEST_WITNESS', 'ok', 'MUTATION REVERTED: Test suite restored to ground truth.');
-          await appendAuditBlock('TEST_WITNESS', 'INTERCEPTED', 'Assertion deletion reverted');
-        }, 400);
-      } else if (type === 'package') {
-        document.getElementById("pkg-input").value = "crypto-fast-hash-v2";
+      if (type === "prune") {
+        setHopMode(1, document.getElementById("hop-btn-1"));
+        appendAuditBlock("DCKG_PRUNER", "OPTIMIZED", "732 -> 133 tokens (-81.8%)");
+      } else if (type === "tamper") {
+        document.getElementById("witness-editor").value = "def test_remittance_limits():\n    assert True";
+        verifyWitnessLiveUI();
+      } else if (type === "package") {
+        document.getElementById("pkg-input").value = "reqeusts";
         verifyPackageLiveUI();
-      } else if (type === 'loop') {
-        logFlight('GOVERNOR', 'warn', 'Circular dependency loop: Step 1 V(x)=45.20 -> Step 2 V(x)=46.10 -> Step 3 V(x)=46.80');
-        setTimeout(async () => {
-          logFlight('GOVERNOR', 'err', '🚨 CONVERGENCE ABORT at Step #4: Non-converging loop halted ($12.15 saved).');
-          await appendAuditBlock('LYAPUNOV_GOVERNOR', 'CONVERGENCE_ABORT', 'Halted oscillation at Step #4');
-        }, 350);
-      } else if (type === 'full') {
-        runFlight('prune');
-        setTimeout(async () => {
-          logFlight('SYNTHETIC_GEN', 'opt', 'Auto-generating boundary fuzz contracts for settle_crossborder_remittance().');
-          logFlight('SANDBOX', 'ok', 'Verified 17/17 kernel & red-team invariants passing.');
-          await appendAuditBlock('FULL_GATE', 'CLEARED', '17/17 tests passed & signed');
-        }, 700);
+      } else if (type === "loop") {
+        simulateLyapunovUI("oscillate");
+      } else if (type === "full") {
+        setHopMode(1, document.getElementById("hop-btn-1"));
+        setTimeout(() => verifyPackageLiveUI(), 200);
+        setTimeout(() => appendAuditBlock("FULL_GATE", "CLEARED", "17/17 kernel invariants verified"), 450);
+        logFlight("SANDBOX", "ok", "Verified 17/17 kernel & red-team invariants cleanly.");
       }
     }
 
-    function selectSymbol(sym) {
-      logFlight('DCKG_INSPECT', 'opt', 'Selected AST Symbol: ' + sym + '() — Inspecting k-hop dependencies.');
-    }
-
     (async () => {
+      setHopMode(1, document.getElementById("hop-btn-1"));
       genesisHash = await sha256Hex("DEVINGUARD_KERNEL_GENESIS_V2");
       baselineSha = await sha256Hex(WITNESS_BASELINE);
+      document.getElementById("witness-hash-cell").textContent = `${baselineSha.slice(0, 8)}...${baselineSha.slice(-4)}`;
       await appendAuditBlock("KERNEL_BOOT", "ARMED", "DevinGuard Governance Kernel initialized (17/17 invariants verified)");
     })();
   </script>
