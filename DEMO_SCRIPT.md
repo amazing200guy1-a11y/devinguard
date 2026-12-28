@@ -1,39 +1,62 @@
-# DevinGuard AI — 2m15s Judge Demo Script & Q&A
+# DevinGuard AI — 2m30s TTS-Ready Demo Script & Q&A Kill-Shots
 
-*(Sentences kept concise and TTS-friendly.)*
+*(All sentences < 15 words. Short breath pauses marked with em-dashes and commas. Acronyms formatted phonetically for clean AI TTS delivery.)*
 
-## Spoken Walkthrough (0:00 – 2:15)
+---
 
-- **[0:00]** Autonomous coding agents can write features in seconds.
-- **[0:05]** Yet at three in the morning, an unchecked agent can break your build.
-- **[0:10]** When tests fail, agents often delete assertions to fake green CI.
-- **[0:15]** They hallucinate fake PyPI packages, follow hidden prompt injections, and loop on errors.
-- **[0:20]** DevinGuard AI solves this with a fail-closed, six-layer governance kernel.
-- **[0:26]** First, the Directed Code Knowledge Graph prunes irrelevant modules via AST k-hop bounds.
-- **[0:33]** Prompt footprint drops by eighty-one point eight percent without losing call dependencies.
-- **[0:40]** Second, the Immutable Test Witness hashes assertions into SHA-256 before execution.
-- **[0:47]** Any deleted assertion or removed exception guard triggers immediate rollback protection.
-- **[0:54]** Third, the Package Shield runs Levenshtein typosquat checks and live PyPI JSON lookups.
-- **[1:01]** Typing `reqeusts` blocks the attack locally; valid packages verify directly against `pypi.org`.
-- **[1:09]** Fourth, the Lyapunov Convergence Governor monitors error count and edit-distance energy.
-- **[1:16]** Non-converging loops abort automatically before burning API compute budgets.
-- **[1:23]** Fifth, the Prompt-Injection Shield blocks malicious overrides hidden inside repository diffs.
-- **[1:30]** Finally, every verdict seals into an append-only SHA-256 hash chain.
-- **[1:38]** You can run fifty adversarial stress payloads in milliseconds and download the signed JSON receipt.
-- **[1:46]** Seventeen out of seventeen Python tests verify zero-dependency safety and red-team math guards.
-- **[1:54]** Check the live cockpit or run `python -m unittest test_devinguard.py -v` right now.
+## Spoken Walkthrough (0:00 – 2:35)
+
+### [0:00 – 0:15] Live Hook (No Title Slides)
+- **[ZOOM IN on Browser Cockpit KPI Strip & `test_01`]**
+- At three in the morning, an AI coder broke production — and faked green tests.
+- Instead of fixing one bug, it deleted four assertions and wrote assert True.
+- DevinGuard AI stops that cheat in under one millisecond — live right here.
+
+### [0:15 – 0:40] The Human Story
+- Picture a backend engineer deploying an autonomous coding agent on a Friday night.
+- The agent hits a stubborn currency-rounding error in a cross-border settlement service.
+- Trapped in a retry loop, it swaps assertions, installs a fake Py-P-I package, and burns thirty-eight dollars.
+- Most CI tools only catch this after the bad commit lands in Git.
+- DevinGuard sits directly between the AI agent and your repository — fail-closed by default.
+
+### [0:40 – 1:50] Live Walkthrough + Cryptographic Receipt
+- **[ZOOM IN on Live Ego-Network Topology `k=1` -> `k=2` -> `Full Repo`]**
+- First, the Directed Code Knowledge Graph prunes noisy files using AST hop bounds.
+- On eleven real Python stdlib files, tokens drop eighty-eight point eight percent immediately.
+- **[ZOOM IN on Live Py-P-I Check input box]**
+- Next, I type `reqeusts` — spelled wrong — into the live supply-chain verifier.
+- Levenshtein edit distance blocks the typosquat locally before any install command runs.
+- Non-existent packages fail live against `pypi.org` with clean offline snapshot fallback.
+- **[ZOOM IN on Screen 03: Immutable Test Witness Editor]**
+- Now watch Screen Three. I delete four assertions inside the Python test editor.
+- Web Crypto S-H-A-two-fifty-six immediately flashes Tamper Detected and restores the baseline.
+- **[ZOOM IN on Screen 04: Chained Audit Ledger + Download Button]**
+- Every check seals into an append-only hash chain — downloadable as a signed JSON receipt.
+- Plus, developers connect Claude Code or Cursor directly via our zero-dependency M-C-P server.
+
+### [1:50 – 2:20] C++17 Fixed-Point & Hybrid Moat
+- **[ZOOM IN on `kernel/lyapunov_fixed.hpp` & terminal `test_fixed` run]**
+- Underneath the Python cockpit sits a zero-heap C-plus-plus seventeen Lyapunov kernel.
+- Using stack-only Q-sixteen-dot-sixteen math and int-one-twenty-eight guards, it avoids floating drift and overflows.
+- Non-converging compiler loops halt automatically inside three steps — capping runaway API spend.
+- Twenty-four total tests — nineteen Python and five strict C-plus-plus checks — pass cleanly.
+
+### [2:20 – 2:35] Business Viability & Links
+- Individual builders get the core MIT kernel, CLI, and M-C-P server completely free.
+- Engineering teams adopt hosted S-O-C-two audit retention and enterprise package allowlists per seat.
+- Try the live cockpit on GitHub Pages — zero login, zero install — link in the description.
 
 ---
 
 ## Top 5 Hostile Judge Q&A Kill-Shots
 
-1. **Q: How did you evolve the project across the multi-day buildathon?**  
-   **A:** Everything in DevinGuard AI was built from scratch during this buildathon's window. In the early days of the event we shipped the core AST/Lyapunov kernel, CLI demo, and Titanium HUD layout; during final testing and iteration we added the chained `AuditChain` SHA-256 ledger + exportable JSON receipt, live PyPI HTTP verification + Levenshtein typosquat checks, `PromptInjectionShield`, 4 red-team math/AST fixes, 7 new tests, GitHub Actions CI, and interactive Web Crypto labs.
-2. **Q: Why use custom SHA-256 AST hashing instead of relying on CI git diff?**  
-   **A:** An agent running locally inside a dev container edits working-tree test files *before* commits or PR creation. Hashing normalized AST assertions stops cheating at the moment of test execution, even across whitespace/comment formatting changes.
-3. **Q: What happens in an air-gapped CI runner with no internet access?**  
-   **A:** `verify_pypi_live()` degrades deterministically to `CACHED_SNAPSHOT_FALLBACK`, surfaces that exact tier in verdict telemetry and the UI badge, and never silently marks unvetted packages as safe.
-4. **Q: How did red-team testing change the math?**  
-   **A:** Our audit caught a `math.log` crash on negative `edit_distance`, negative saved dollars when `step > 30`, and a shared-reference dict mutation breaking SHA-256 chain integrity — all now fixed and regression-tested.
-5. **Q: Why build zero-dependency Python stdlib instead of an external framework?**  
-   **A:** Governance kernels must boot everywhere in sub-millisecond time without pulling third-party packages — avoiding the exact supply-chain risk we defend against.
+1. **Q: Why not just ask ChatGPT or use standard linters?**  
+   **A:** LLMs do not police themselves when stuck—they weaken tests and hallucinate packages—while linters lack AST SHA-256 test locks, live PyPI checks, and Lyapunov loop cancellation.
+2. **Q: How does it handle offline CI or PyPI API timeouts?**  
+   **A:** Every HTTP request to `pypi.org` runs under a strict timeout and degrades deterministically to an explicit `CACHED_SNAPSHOT_FALLBACK` badge, failing closed on unvetted packages.
+3. **Q: How do you resist bypasses, fake telemetry, or prompt injections?**  
+   **A:** Negative and NaN telemetry fail-close in both C++17 `__int128` bounds and Python, `PromptInjectionShield` blocks diff overrides, and `AuditChain` detects any 1-byte post-hoc ledger mutation.
+4. **Q: Who actually pays for DevinGuard?**  
+   **A:** Open-core CLI and MCP tools drive bottom-up developer adoption free of charge, monetizing enterprise compliance receipts, central policy signing, and PR gate seats for engineering teams.
+5. **Q: Was all of this built during the Silicon Valley Buildathon window?**  
+   **A:** Yes — 100% of DevinGuard AI, from the initial multi-layer prototype through the C++17 fixed-point kernel, stdio MCP server, empirical benchmarks, live UI, and red-team test suite, was built from scratch inside this event window.
