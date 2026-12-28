@@ -3,3 +3,7 @@ __pycache__/
 *.pyo
 .DS_Store
 Thumbs.db
+
+*.exe
+kernel/test_fixed
+kernel/devinguard_kernel_cpp
